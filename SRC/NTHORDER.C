@@ -151,7 +151,11 @@ char *allyblk;  /* storage for alliance records */
 char *castblk;  /* storage for castle records */
 char *armyblk;  /* storage for army records */
 char *critblk;  /* storage for creature records */
+#ifdef GCWINNT
+HMCVFILE nthmb;  /* game message catalog */
+#else
 FILE *nthmb;  /* game message catalog */
+#endif
 long atklost;  /* attacker losses */
 long deflost;  /* defender losses */
 struct usracc *othacc;  /* other account record */
@@ -159,7 +163,11 @@ char *othname;                  /* not used */
 struct vda *othvda;  /* other channel game state */
 
 /* Register the module and open the campaign files. */
+#ifdef GCWINNT
+void init__nthorder(void)
+#else
 void INIT__NTHORDER(void)
+#endif
 {
      resetnow=0;
      sprintf(tmp,"Order & Chaos v:%s","1.00.2");
@@ -167,7 +175,11 @@ void INIT__NTHORDER(void)
      stzcpy(nthmodule.descrp,gmdnam("NTHORDER.MDF"),25);
      modnum=register_module(&nthmodule);
      nthstt=modnum;
+#ifdef GCWINNT
+     dclvda(sizeof(struct vda));
+#else
      dclvda(793);
+#endif
      nthmb=opnmsg("NTHORDER.MCV");
      strcpy(regno,bturno);
      msgstr=msgscan("NTHORDER.MSG","REGCODE");
@@ -636,8 +648,13 @@ int nthinp(void)
           case 308:
                break;
           case 309:
+#ifdef GCWINNT
+               vdaptr->word=(char *)(long)toupper(cncchr());
+               if (vdaptr->word == (char *)89L) {
+#else
                vdaptr->word=toupper(cncchr());
                if (vdaptr->word == 89L) {
+#endif
                     bignum(vdaptr->army->troops);
                     prfmsg(TROPQ1,who);
                     outprf(usrnum);
@@ -4315,7 +4332,7 @@ void moveto(int terno)
                     do {
                          play=ptrblok(playblk,i);
                          if (play->terr == vdaptr->player->terr && vdaptr->player->id != play->id && play->id > -1 && play->userid[0] != 0 && play->online > -1) {
-                              othptr=&user[play->online];
+                              othptr=USR(play->online);
                               if (othptr->state == nthstt) {
                                    outprf(usrnum);
                                    prfmsg(JSTLFT,vdaptr->player->name);
@@ -4366,7 +4383,7 @@ void moveto(int terno)
                do {
                     play=ptrblok(playblk,i);
                     if (play->terr == vdaptr->player->terr && vdaptr->player->id != play->id && play->id > -1) {
-                         othptr=&user[play->online];
+                         othptr=USR(play->online);
                          if (othptr->state == nthstt && play->userid[0] != 0) {
                               outprf(usrnum);
                               prfmsg(JSTENT,vdaptr->player->name);
@@ -4408,7 +4425,7 @@ void begatk(void)
                do {
                     play=ptrblok(playblk,i);
                     if (play->terr == vdaptr->player->terr && vdaptr->player->id != play->id && play->online > -1) {
-                         othptr=&user[play->online];
+                         othptr=USR(play->online);
                          if (othptr->state == nthstt) {
                               outprf(usrnum);
                               prf("\n\33[1;5;35mThe troops of %s are entering battle formation.\33[0;1;37m\n",vdaptr->player->name);
@@ -4471,7 +4488,7 @@ void atkplay(void)
           prf("\nYou have %s troops left my leige, %s has %s troops left!\n",who,play->name,tmp);
      }
      if (play->online > -1) {
-          othptr=&user[play->online];
+          othptr=USR(play->online);
           if (othptr->state == nthstt) {
                outprf(usrnum);
                if (army->troops < 1L) {
@@ -5152,7 +5169,7 @@ void saypub(void)
           do {
                play=ptrblok(playblk,i);
                if (play->online > -1 && (play->flags&2) && (play->flags&4)) {
-                    othptr=&user[play->online];
+                    othptr=USR(play->online);
                     if (othptr->state == nthstt && othptr->substt > 299 && othptr->substt < 400) {
                          prf("%s : %s\n",tmp,vdaptr->buf);
                          othprompt(play->online);
@@ -5172,6 +5189,9 @@ void saychan(void)
      if (i < nplays) {
           do {
                play=ptrblok(playblk,i);
+#ifdef GCWINNT
+               if (play->online > -1) othptr=USR(play->online);
+#endif
                if (play->online > -1 && play->channel == vdaptr->player->channel && (play->flags&4) && othptr->state == nthstt && othptr->substt > 299 && othptr->substt < 400) {
                     prf("%s on channel %d : %s\n",tmp,play->channel,vdaptr->buf);
                     othprompt(play->online);
@@ -5843,14 +5863,14 @@ void crittick(void)
                     do {
                          play=ptrblok(playblk,plyno);
                          if (play->terr == way && play->online > -1) {
-                              othptr=&user[play->online];
+                              othptr=USR(play->online);
                               if (othptr->state == nthstt && othptr->substt > 299 && othptr->substt < 400) {
                                    prfmsg(HICRTTR,crit->name);
                                    othprompt(play->online);
                               }
                          }
                          if (play->terr == oldloc && play->online > -1) {
-                              othptr=&user[play->online];
+                              othptr=USR(play->online);
                               if (othptr->state == nthstt && othptr->substt > 299 && othptr->substt < 400) {
                                    prfmsg(BYCRTTR,crit->name);
                                    othprompt(play->online);
@@ -5915,7 +5935,7 @@ void debug(char *text,int num)
      char line[80];  /* text buffer */
 
      if (vdaptr->more && busy) {
-          othptr=&user[usrnum];
+          othptr=USR(usrnum);
           if (othptr->state == nthstt) {
                sprintf(line,"(substate = %d) %s - %d\n",usrptr->substt,text,num);
                prf(line);
@@ -5924,6 +5944,7 @@ void debug(char *text,int num)
      }
 }
 
+#ifndef GCWINNT
 /* Select the DOS text display mode. */
 void textmode(void)
 {
@@ -5932,6 +5953,7 @@ void textmode(void)
      regs.h.ah=0;
      regs.h.al=3;
 }
+#endif
 
 /* Retain the picture filename with the display code disabled. */
 void shopic(void)

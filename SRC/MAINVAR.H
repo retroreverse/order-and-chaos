@@ -71,7 +71,11 @@ extern char *allyblk;  /* storage for alliance records */
 extern char *castblk;  /* storage for castle records */
 extern char *armyblk;  /* storage for army records */
 extern char *critblk;  /* storage for creature records */
+#ifdef GCWINNT
+extern HMCVFILE nthmb;  /* game message catalog */
+#else
 extern FILE *nthmb;  /* game message catalog */
+#endif
 extern long atklost;  /* attacker losses */
 extern long deflost;  /* defender losses */
 extern struct usracc *othacc;  /* other account record */

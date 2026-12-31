@@ -16,7 +16,7 @@ extern int fldrow;  /* field row */
 extern int fldmin;  /* field lower bound */
 extern int fldmax;  /* field upper bound */
 extern char townlin[1000];  /* townlin text */
-extern int *iptr;  /* integer field address */
+extern BTVINT *iptr;  /* integer field address */
 extern char *cptr;  /* character pointer */
 extern long *lptr;  /* long integer field address */
 extern char *chrptr;  /* character field address */

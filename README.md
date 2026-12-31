@@ -10,12 +10,16 @@ Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
 | **DLL / Binary ID(s)** | `NTHORDER.DLL` |
 | **Version(s)** | 6.25 DOS |
 | **DOS Platform** | Yes (BC++ 3.1 NE16) |
-| **NT Platform** | No |
-| **DOS Byte-Exact** | Whole-DLL Exact |
-| **NT Byte-Exact** | N/A |
+| **NT Platform** | Yes (BC++ 5.0 PE32, Worldgroup 3.x NT port) |
+| **DOS Byte-Exact** | Tier 1 — Whole-DLL Exact (`cmp -s` exit 0) |
+| **NT Byte-Exact** | N/A (new Worldgroup 3.x NT port) |
 | **Humanization** | Full (terse comments) |
-| **Source Unification** | Single-platform clean repository |
+| **Source Unification** | Unified single-source DOS + NT (`#ifdef GCWINNT`) |
 | **Support Utilities** | None |
+
+## Worldgroup 3.x NT Port
+
+See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the full Worldgroup 3.x NT port changelog, Btrieve/DFA record-layout compatibility notes, and drop-in sysop release asset manifest (`order-and-chaos-nt-port-nt.zip`).
 
 ## Build & Verification
 

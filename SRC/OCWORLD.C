@@ -28,7 +28,7 @@ int fldrow;  /* field row */
 int fldmin;  /* field lower bound */
 int fldmax;  /* field upper bound */
 char townlin[1000];  /* townlin text */
-int *iptr;  /* integer field address */
+BTVINT *iptr;  /* integer field address */
 char *cptr;  /* character pointer */
 long *lptr;  /* long integer field address */
 char *chrptr;  /* character field address */
@@ -2073,7 +2073,7 @@ void telowner(int who,char *text)
                          sendmsg(play->name,"The Realm",text);
                     }
                     if (kind == 2) {
-                         othptr=&user[play->online];
+                         othptr=USR(play->online);
                          if (othptr->state == nthstt) {
                               prf(text);
                               othprompt(play->online);
@@ -2086,7 +2086,7 @@ void telowner(int who,char *text)
           play=ptrblok(playblk,whom);
           if (play->online != usrnum) {
                if (play->online > -1) {
-                    othptr=&user[play->online];
+                    othptr=USR(play->online);
                     if (othptr->state == nthstt) {
                          prf(text);
                          othprompt(play->online);
@@ -2105,7 +2105,7 @@ void telterr(int terno,char *text)
      for (i=1 ; i < nplays ; i++) {
           play=ptrblok(playblk,i);
           if (play->online > -1 && play->online != usrnum && play->terr == terno) {
-               othptr=&user[play->online];
+               othptr=USR(play->online);
                if (othptr->state == nthstt && othptr->substt > 299 && othptr->substt < 400) {
                     prf(text);
                     othprompt(play->online);
@@ -2414,7 +2414,7 @@ int ckdead(struct player *loser,struct player *winner)
                usrptr->substt=STATS5;
           }
           else {
-               othptr=&user[play->online];
+               othptr=USR(play->online);
                if (othptr->state == nthstt) {
                     prfmsg(num);
                     outprf(play->online);
@@ -3176,7 +3176,7 @@ void crittrn(void)
                     gift=crit->troops/10L;
                     if (gift > 10L) {
                          bignum(gift);
-                         othptr=&user[play->online];
+                         othptr=USR(play->online);
                          if (othptr->state == nthstt && othptr->substt > 299 && othptr->substt < 400) {
                               prf("\nSome troops for a member of Chaos, Chaos shall rule!");
                               othprompt(play->online);
@@ -3202,7 +3202,7 @@ void crittrn(void)
                gift=crit->troops/10L;
                if (gift > 10L) {
                     bignum(gift);
-                    othptr=&user[play->online];
+                    othptr=USR(play->online);
                     if (othptr->state == nthstt && othptr->substt > 299 && othptr->substt < 400) {
                          prf("\nSome troops for a member of Order, Order shall rule!");
                          othprompt(play->online);
