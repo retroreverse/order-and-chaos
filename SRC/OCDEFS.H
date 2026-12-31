@@ -1,249 +1,249 @@
 /* OCDEFS.H: records and functions of Order & Chaos */
 
 struct player {
-     int id;
-     char userid[30];
-     char name[30];
-     int terr;
-     long gold;
-     int army;
-     int castle;
-     long exper;
-     long align;
-     int alliance;
-     int kills;
-     int claimed;
-     int moves;
-     int online;
-     int channel;
-     int prevterr;
-     int rank;
-     int spare1;
-     int seen[313];
-     int totdeath;
-     int deaths;
-     int spare2;
-     int flags;
-     int spare3;
-     int alignlv;
-     char spare4[4];
+     int id;  /* +0x00 record identifier */
+     char userid[30];  /* +0x02 BBS account name */
+     char name[30];  /* +0x20 display name */
+     int terr;  /* +0x3E territory number */
+     long gold;  /* +0x40 gold on hand */
+     int army;  /* +0x44 selected army record */
+     int castle;  /* +0x46 castle identifier */
+     long exper;  /* +0x48 experience points */
+     long align;  /* +0x4C alignment score */
+     int alliance;  /* +0x50 alliance identifier */
+     int kills;  /* +0x52 opponents defeated */
+     int claimed;  /* +0x54 claim status */
+     int moves;  /* +0x56 moves remaining */
+     int online;  /* +0x58 connected flag */
+     int channel;  /* +0x5A terminal number */
+     int prevterr;  /* +0x5C previous territory */
+     int rank;  /* +0x5E place in the standings */
+     int spare1;  /* +0x60 reserved for record layout */
+     int seen[313];  /* +0x62 bitmap of explored territories */
+     int totdeath;  /* +0x2D4 lifetime death count */
+     int deaths;  /* +0x2D6 death count */
+     int spare2;  /* +0x2D8 reserved for record layout */
+     int flags;  /* +0x2DA status bits */
+     int spare3;  /* +0x2DC reserved for record layout */
+     int alignlv;  /* +0x2DE alignment level */
+     char spare4[4];  /* +0x2E0 reserved for record layout */
 };
 struct terr {
-     int id;
-     int side;
-     char name[30];
-     int exits[8];
-     long troops;
-     int owner;
-     int traps;
-     int trapper;
-     int claimant;
-     int stance;
-     long bodies;
-     int village;
-     int castle;
-     int lastvis;
-     char spare[6];
+     int id;  /* +0x00 record identifier */
+     int side;  /* +0x02 controlling faction */
+     char name[30];  /* +0x04 display name */
+     int exits[8];  /* +0x22 adjacent territory numbers */
+     long troops;  /* +0x32 troop strength */
+     int owner;  /* +0x36 owner identifier */
+     int traps;  /* +0x38 traps set here */
+     int trapper;  /* +0x3A player who set the trap */
+     int claimant;  /* +0x3C player claiming this territory */
+     int stance;  /* +0x3E defensive posture */
+     long bodies;  /* +0x40 casualties in this territory */
+     int village;  /* +0x44 village identifier */
+     int castle;  /* +0x46 castle identifier */
+     int lastvis;  /* +0x48 last visitor */
+     char spare[6];  /* +0x4A reserved for record layout */
 };
 struct village {
-     int id;
-     int terr;
-     char name[30];
-     long gold;
-     long guards;
-     char visitor[34];
-     int spare1;
-     long stock[6];
-     long maxstk[6];
-     int price[6];
-     int building;
-     int lastvis;
-     char spare2[4];
-     int guest;
-     long peasants;
-     int saveday;
-     int savehour;
-     char spare3[24];
+     int id;  /* +0x00 record identifier */
+     int terr;  /* +0x02 territory number */
+     char name[30];  /* +0x04 display name */
+     long gold;  /* +0x22 gold on hand */
+     long guards;  /* +0x26 troops on guard */
+     char visitor[34];  /* +0x2A visitor text */
+     int spare1;  /* +0x4C reserved for record layout */
+     long stock[6];  /* +0x4E quantity of each commodity */
+     long maxstk[6];  /* +0x66 capacity by commodity */
+     int price[6];  /* +0x7E unit prices by commodity */
+     int building;  /* +0x8A construction status */
+     int lastvis;  /* +0x8C last visitor */
+     char spare2[4];  /* +0x8E reserved for record layout */
+     int guest;  /* +0x92 visiting player */
+     long peasants;  /* +0x94 peasant population */
+     int saveday;  /* +0x98 day of last update */
+     int savehour;  /* +0x9A hour of last update */
+     char spare3[24];  /* +0x9C reserved for record layout */
 };
 struct castle {
-     int id;
-     int terr;
-     char name[30];
-     long stores[6];
-     int owner;
-     long workers[6];
-     long troops;
-     long archers;
-     int moat;
-     int arms;
-     int level;
-     int newlevel;
-     int building;
-     char spare1[4];
-     char gravwell;
-     char invis;
-     long gold;
-     long plating;
-     int saveday;
-     int savehour;
-     char spare2[20];
+     int id;  /* +0x00 record identifier */
+     int terr;  /* +0x02 territory number */
+     char name[30];  /* +0x04 display name */
+     long stores[6];  /* +0x22 stored commodities */
+     int owner;  /* +0x3A owner identifier */
+     long workers[6];  /* +0x3C available workforce */
+     long troops;  /* +0x54 troop strength */
+     long archers;  /* +0x58 archers on duty */
+     int moat;  /* +0x5C moat defenses */
+     int arms;  /* +0x5E armament stock */
+     int level;  /* +0x60 current level */
+     int newlevel;  /* +0x62 next upgrade level */
+     int building;  /* +0x64 construction status */
+     char spare1[4];  /* +0x66 reserved for record layout */
+     char gravwell;  /* +0x6A gravity well setting */
+     char invis;  /* +0x6B invisibility status */
+     long gold;  /* +0x6C gold on hand */
+     long plating;  /* +0x70 defensive plating */
+     int saveday;  /* +0x74 day of last update */
+     int savehour;  /* +0x76 hour of last update */
+     char spare2[20];  /* +0x78 reserved for record layout */
 };
 struct army {
-     int id;
-     int terr;
-     char name[30];
-     int carts;
-     int load[6];
-     int armor;
-     int scouts;
-     int spies;
-     long troops;
-     int griffin;
-     int potions;
-     int kills;
-     int owner;
-     int spare1;
-     int player;
-     char spare2[10];
+     int id;  /* +0x00 record identifier */
+     int terr;  /* +0x02 territory number */
+     char name[30];  /* +0x04 display name */
+     int carts;  /* +0x22 transport capacity */
+     int load[6];  /* +0x24 cargo by commodity */
+     int armor;  /* +0x30 armor rating */
+     int scouts;  /* +0x32 scouting party size */
+     int spies;  /* +0x34 spies available */
+     long troops;  /* +0x36 troop strength */
+     int griffin;  /* +0x3A griffin availability */
+     int potions;  /* +0x3C potions carried */
+     int kills;  /* +0x3E opponents defeated */
+     int owner;  /* +0x40 owner identifier */
+     int spare1;  /* +0x42 reserved for record layout */
+     int player;  /* +0x44 player identifier */
+     char spare2[10];  /* +0x46 reserved for record layout */
 };
 struct alliance {
-     int id;
-     char name[30];
-     char passwd[30];
-     long exper;
-     long align;
-     int kills;
-     int claimed;
-     int spare1;
-     int members;
-     char spare[2];
+     int id;  /* +0x00 record identifier */
+     char name[30];  /* +0x02 display name */
+     char passwd[30];  /* +0x20 access password */
+     long exper;  /* +0x3E experience points */
+     long align;  /* +0x42 alignment score */
+     int kills;  /* +0x46 opponents defeated */
+     int claimed;  /* +0x48 claim status */
+     int spare1;  /* +0x4A reserved for record layout */
+     int members;  /* +0x4C alliance membership */
+     char spare[2];  /* +0x4E reserved for record layout */
 };
 struct critter {
-     int id;
-     int terr;
-     int dest;
-     int mode;
-     int mood;
-     char name[30];
-     int kills;
-     long troops;
-     long gold;
-     int target;
-     char spare[8];
+     int id;  /* +0x00 record identifier */
+     int terr;  /* +0x02 territory number */
+     int dest;  /* +0x04 destination */
+     int mode;  /* +0x06 behavior mode */
+     int mood;  /* +0x08 creature disposition */
+     char name[30];  /* +0x0A display name */
+     int kills;  /* +0x28 opponents defeated */
+     long troops;  /* +0x2A troop strength */
+     long gold;  /* +0x2E gold on hand */
+     int target;  /* +0x32 selected target */
+     char spare[8];  /* +0x34 reserved for record layout */
 };
 struct news {
-     int first;
-     int count;
-     char lines[500][80];
+     int first;  /* +0x00 first entry index */
+     int count;  /* +0x02 number of entries */
+     char lines[500][80];  /* +0x04 bulletin text by slot */
 };
 struct msgrec {
-     long num;
-     char spare[16];
-     char to[30];
-     char from[30];
-     char text[80];
+     long num;  /* +0x00 entry number */
+     char spare[16];  /* +0x04 reserved for record layout */
+     char to[30];  /* +0x14 recipient account */
+     char from[30];  /* +0x32 sender account */
+     char text[80];  /* +0x50 message text */
 };
 struct config {
-     int key;
-     int rotrate;
-     int day;
-     int refill;
-     int moonday;
-     int season;
-     int handles;
-     int crdrate;
-     long ordgold;
-     long chagold;
-     long ordtroops;
-     int order;
-     int chaos;
-     int econ;
-     long peasants;
-     int daymoves;
-     int maxdeath;
-     int maxall;
-     long msgno;
-     int newscnt;
-     int castles;
-     int villages;
-     int ntrail;
-     int nterrs;
-     int nplays;
-     int nvills;
-     int nbuilt;
-     int nalls;
-     int narmys;
-     int ncrits;
-     int yakterr;
-     int yaks[8];
-     int ncasts;
-     char spare[20];
+     int key;  /* +0x00 configuration record key */
+     int rotrate;  /* +0x02 rate of decay */
+     int day;  /* +0x04 game day */
+     int refill;  /* +0x06 replenishment setting */
+     int moonday;  /* +0x08 lunar cycle day */
+     int season;  /* +0x0A current season */
+     int handles;  /* +0x0C alias setting */
+     int crdrate;  /* +0x0E credit rate */
+     long ordgold;  /* +0x10 Order gold reserve */
+     long chagold;  /* +0x14 Chaos gold reserve */
+     long ordtroops;  /* +0x18 Order troop strength */
+     int order;  /* +0x1C Order faction setting */
+     int chaos;  /* +0x1E Chaos faction setting */
+     int econ;  /* +0x20 economy setting */
+     long peasants;  /* +0x22 peasant population */
+     int daymoves;  /* +0x26 movement allowance per day */
+     int maxdeath;  /* +0x28 death limit */
+     int maxall;  /* +0x2A alliance limit */
+     long msgno;  /* +0x2C message sequence number */
+     int newscnt;  /* +0x30 news item count */
+     int castles;  /* +0x32 castle count */
+     int villages;  /* +0x34 village count */
+     int ntrail;  /* +0x36 trail length */
+     int nterrs;  /* +0x38 number of territory records */
+     int nplays;  /* +0x3A number of player records */
+     int nvills;  /* +0x3C number of village records */
+     int nbuilt;  /* +0x3E number built */
+     int nalls;  /* +0x40 number of alliances */
+     int narmys;  /* +0x42 number of army records */
+     int ncrits;  /* +0x44 number of creature records */
+     int yakterr;  /* +0x46 territory for dialogue */
+     int yaks[8];  /* +0x48 exits from the dialogue territory */
+     int ncasts;  /* +0x58 number of castle records */
+     char spare[20];  /* +0x5A reserved for record layout */
 };
 struct vda {
-     char *word;
-     struct player *player;
-     struct terr *terr;
-     struct village *village;
-     struct alliance *alliance;
-     struct castle *castle;
-     struct army *army;
-     struct terr *terr2;
-     struct critter *critter;
-     int spare1;
-     int nextst;
-     char key;
-     int more;
-     char buf[80];
-     int find;
-     int spare2;
-     int page;
-     int retst;
-     int line;
-     char numbuf[80];
-     char text[80];
-     char prompt[30];
-     int qty;
-     int onhand;
-     int spare3;
-     long amount;
-     long cost;
-     int newsno;
-     char numtxt[20];
-     int item;
-     int path[40];
-     int path2[40];
-     int path3[40];
-     int nearby[8][8];
-     int depth;
-     int i;
-     int j;
-     int sel;
-     int spare4;
-     int spare5;
-     int empties;
-     int lstcnt;
-     int lstmax;
-     int recno;
-     int listing;
-     int homeloc;
-     int trail[10];
-     int travel;
-     int spare6;
-     int price;
-     char ansifl;
-     int scnbrk;
-     struct config *config;
-     struct army *foe;
-     char syssbk;
-     int echo;
+     char *word;  /* +0x00 current input word */
+     struct player *player;  /* +0x04 player record being processed */
+     struct terr *terr;  /* +0x08 territory number */
+     struct village *village;  /* +0x0C village record for this session */
+     struct alliance *alliance;  /* +0x10 alliance record for this session */
+     struct castle *castle;  /* +0x14 castle record for this session */
+     struct army *army;  /* +0x18 army record for this session */
+     struct terr *terr2;  /* +0x1C second territory record */
+     struct critter *critter;  /* +0x20 creature identifier */
+     int spare1;  /* +0x24 reserved for record layout */
+     int nextst;  /* +0x26 next input state */
+     char key;  /* +0x28 lookup or input key */
+     int more;  /* +0x29 continuation flag */
+     char buf[80];  /* +0x2B working buffer */
+     int find;  /* +0x7B search state */
+     int spare2;  /* +0x7D reserved for record layout */
+     int page;  /* +0x7F current page */
+     int retst;  /* +0x81 state to resume */
+     int line;  /* +0x83 current display line */
+     char numbuf[80];  /* +0x85 numeric entry buffer */
+     char text[80];  /* +0xD5 message text */
+     char prompt[30];  /* +0x125 input prompt */
+     int qty;  /* +0x143 quantity requested */
+     int onhand;  /* +0x145 quantity available */
+     int spare3;  /* +0x147 reserved for record layout */
+     long amount;  /* +0x149 quantity requested */
+     long cost;  /* +0x14D transaction cost */
+     int newsno;  /* +0x151 news entry number */
+     char numtxt[20];  /* +0x153 formatted quantity */
+     int item;  /* +0x167 selected item */
+     int path[40];  /* +0x169 planned route through territories */
+     int path2[40];  /* +0x1B9 alternate route */
+     int path3[40];  /* +0x209 third route buffer */
+     int nearby[8][8];  /* +0x259 nearby territory grid */
+     int depth;  /* +0x2D9 search depth */
+     int i;  /* +0x2DB saved iteration index */
+     int j;  /* +0x2DD saved iteration index */
+     int sel;  /* +0x2DF current selection */
+     int spare4;  /* +0x2E1 reserved for record layout */
+     int spare5;  /* +0x2E3 reserved for record layout */
+     int empties;  /* +0x2E5 unoccupied slots */
+     int lstcnt;  /* +0x2E7 current listing position */
+     int lstmax;  /* +0x2E9 listing limit */
+     int recno;  /* +0x2EB record number */
+     int listing;  /* +0x2ED active listing mode */
+     int homeloc;  /* +0x2EF home territory */
+     int trail[10];  /* +0x2F1 recently visited territories */
+     int travel;  /* +0x305 travel state */
+     int spare6;  /* +0x307 reserved for record layout */
+     int price;  /* +0x309 unit price */
+     char ansifl;  /* +0x30B ANSI display flag */
+     int scnbrk;  /* +0x30C screen break flag */
+     struct config *config;  /* +0x30E game configuration */
+     struct army *foe;  /* +0x312 army record for this session */
+     char syssbk;  /* +0x316 saved system state */
+     int echo;  /* +0x317 keyboard echo setting */
 };
 struct field {
-     int row;
-     int col;
-     void *ptr;
-     int type;
-     long min;
-     long max;
+     int row;  /* +0x00 screen row */
+     int col;  /* +0x02 screen column */
+     void *ptr;  /* +0x04 address of the edited value */
+     int type;  /* +0x08 field format */
+     long min;  /* +0x0A lowest accepted value */
+     long max;  /* +0x0E highest accepted value */
 };
 
 #define vdaptr ((struct vda *)vdaptr)

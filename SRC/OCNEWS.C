@@ -11,32 +11,33 @@
 #include "octables.h"
 
 /* the news module has its own, mostly unused copies of the editor variables */
-char *rgstr;
-struct alliance rgally;
-struct castle rgcast;
-struct player rgplay;
-struct army rgarmy;
-struct village rgvill;
-char rgtown[50];
-struct terr rgterr;
-struct critter rgcrit;
-int rglines;
-int rgcount;
-char rgfile[40];
-int rgtype;
-int rgcol;
-int rgrow;
-int rgmin;
-int rgmax;
-int *rgint;
-char *rgchar;
-long *rglong;
-char *rgptr;
-char *rgscr2;
-char *rgscr1;
-int rgboxc;
-int rgboxr;
+char *rgstr;  /* editor text cursor */
+struct alliance rgally;  /* working alliance record */
+struct castle rgcast;  /* working castle record */
+struct player rgplay;  /* working player record */
+struct army rgarmy;  /* working army record */
+struct village rgvill;  /* working village record */
+char rgtown[50];  /* town name buffer */
+struct terr rgterr;  /* territory edit buffer */
+struct critter rgcrit;  /* creature edit buffer */
+int rglines;  /* line count */
+int rgcount;  /* entry counter */
+char rgfile[40];  /* editor filename */
+int rgtype;  /* field data type */
+int rgcol;  /* field column */
+int rgrow;  /* field row */
+int rgmin;  /* lower field limit */
+int rgmax;  /* upper field limit */
+int *rgint;  /* integer field address */
+char *rgchar;  /* character field address */
+long *rglong;  /* long field address */
+char *rgptr;  /* field cursor */
+char *rgscr2;  /* second editor screen */
+char *rgscr1;  /* first editor screen */
+int rgboxc;  /* editor box column */
+int rgboxr;  /* editor box row */
 
+/* Initialize a fresh campaign. */
 void newgame(void)
 {
 
@@ -146,6 +147,7 @@ void newgame(void)
      }
 }
 
+/* Display the game information. */
 void shoinfo(void)
 {
 
@@ -200,6 +202,7 @@ void shoinfo(void)
      prfmsg(INFEN);
 }
 
+/* Notify the players in the campaign. */
 void telplays(char *text)
 {
      for (i=0 ; i < nplays ; i++) {
@@ -213,10 +216,11 @@ void telplays(char *text)
      }
 }
 
+/* Count unoccupied entries. */
 void cntempty(void)
 {
-     int used;
-     int ware;
+     int used;  /* amount consumed */
+     int ware;  /* selected commodity */
 
      vdaptr->empties=0;
      used=0;
@@ -226,14 +230,15 @@ void cntempty(void)
      vdaptr->empties=vdaptr->army->carts-used;
 }
 
+/* Run the secondary registration check. */
 void chkreg2(void)
 {
-     char code[4];
-     char digit[4];
-     char buf[66];
-     char out[46];
+     char code[4];  /* code text */
+     char digit[4];  /* digit text */
+     char buf[66];  /* working buffer */
+     char out[46];  /* room output service */
      int n;
-     int prev;
+     int prev;  /* preceding entry */
 
      rgfile[6]=NEWSACT1;
      strcpy(buf,regno);
@@ -293,11 +298,12 @@ void chkreg2(void)
      strcpy(regno,out);
 }
 
+/* Test the territory bit in the exploration map. */
 int isseen(int terno)
 {
-     int word;
-     int bit;
-     int hit;
+     int word;  /* current input word */
+     int bit;  /* selected bit */
+     int hit;  /* hit result */
 
      if (terno >= 1 && terno <= nterrs) {
           word=terno/16;
@@ -310,9 +316,10 @@ int isseen(int terno)
      return(0);
 }
 
+/* Append an event to the news bulletin. */
 void addnews(char *text)
 {
-     int pos;
+     int pos;  /* position in the file */
 
      news1->count++;
      if (news1->count > 500) {
@@ -324,10 +331,11 @@ void addnews(char *text)
      sprintf(news1->lines[news1->count],"%s\n",text);
 }
 
+/* Read the news record. */
 void rdnews(void)
 {
-     int len;
-     FILE *fp;
+     int len;  /* length in bytes */
+     FILE *fp;  /* open stream */
 
      news1=alcmem(newssz1);
      news1->count=0;
@@ -371,9 +379,10 @@ void rdnews(void)
      }
 }
 
+/* Write the updated news record. */
 void wrnews(void)
 {
-     FILE *fp;
+     FILE *fp;  /* open stream */
 
      fp=fopen("nth\\nthorder\\NTHORDER.LOG","wt");
      if (fp) {
@@ -396,11 +405,13 @@ void wrnews(void)
      free(news1);
 }
 
+/* Display one news entry. */
 void newsline(void)
 {
      prf(news1->lines[vdaptr->newsno]);
 }
 
+/* Append a report to the rumor list. */
 void addrumor(char *text)
 {
      news2->count++;
@@ -410,10 +421,11 @@ void addrumor(char *text)
      sprintf(news2->lines[news2->count],"%s\n",text);
 }
 
+/* Load the rumor record. */
 void rdrumors(void)
 {
-     int len;
-     FILE *fp;
+     int len;  /* length in bytes */
+     FILE *fp;  /* open stream */
 
      news2=alcmem(newssz2);
      news2->count=0;
@@ -447,9 +459,10 @@ void rdrumors(void)
      }
 }
 
+/* Save the updated rumor record. */
 void wrrumors(void)
 {
-     FILE *fp;
+     FILE *fp;  /* open stream */
 
      fp=fopen("nth\\nthorder\\NTHRUMOR.YAK","wt");
      if (fp) {
@@ -470,16 +483,18 @@ void wrrumors(void)
      free(news2);
 }
 
+/* Display one rumor. */
 void rumorlin(void)
 {
      prf("%s\n-=-=-\n",news2->lines[vdaptr->newsno]);
 }
 
+/* Apply an hour of village growth. */
 void hrvills(void)
 {
-     int ware;
-     int vilno;
-     int wasbusy;
+     int ware;  /* selected commodity */
+     int vilno;  /* village number */
+     int wasbusy;  /* previous busy state */
 
      wasbusy=busy;
      busy=0;
@@ -501,11 +516,12 @@ void hrvills(void)
      busy=wasbusy;
 }
 
+/* Apply an hour of castle growth. */
 void hrcasts(void)
 {
-     int ware;
-     int casno;
-     int wasbusy;
+     int ware;  /* selected commodity */
+     int casno;  /* castle number */
+     int wasbusy;  /* previous busy state */
 
      wasbusy=busy;
      busy=0;
@@ -525,12 +541,13 @@ void hrcasts(void)
      busy=wasbusy;
 }
 
+/* Run hourly upkeep for player records. */
 void hrplays(void)
 {
-     int plyno;
-     int newloc;
-     int turns;
-     int wasbusy;
+     int plyno;  /* player number */
+     int newloc;  /* destination territory */
+     int turns;  /* turns remaining */
+     int wasbusy;  /* previous busy state */
 
      wasbusy=busy;
      busy=0;

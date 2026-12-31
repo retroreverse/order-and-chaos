@@ -9,48 +9,48 @@
 #include "license.h"
 #include "octables.h"
 
-char *scrptr;
-char *strptr;
-struct alliance edally;
-struct castle edcast;
-struct player edplay;
-struct army edarmy;
-struct village edvill;
-char numtown[50];
-struct terr edterr;
-struct critter edcrit;
-int hidlins;
-int hidcnt;
-char hidfile[40];
-int fldtyp;
-int fldcol;
-int fldrow;
-int fldmin;
-int fldmax;
-char townlin[1000];
-int *iptr;
-char *cptr;
-long *lptr;
-char *chrptr;
-int pthdepth;
-int pthterr[25];
-int pthmax;
-int pthexit[25];
-int pthlen;
-char *scr2;
-char *scr1;
-int boxcol;
-int boxrow;
-FILE *townfp;
-int townopen;
-int townpfx;
-int nms1=0;
-int nms2=0;
-int nms3=0;
-int nms4=0;
-int nms5=0;
-int notok=0;
-struct field confld[13]={
+char *scrptr;  /* screen buffer cursor */
+char *strptr;  /* string field address */
+struct alliance edally;  /* working alliance record */
+struct castle edcast;  /* working castle record */
+struct player edplay;  /* working player record */
+struct army edarmy;  /* working army record */
+struct village edvill;  /* working village record */
+char numtown[50];  /* numtown text */
+struct terr edterr;  /* territory under edit */
+struct critter edcrit;  /* creature under edit */
+int hidlins;  /* hidden lines */
+int hidcnt;  /* hidden line count */
+char hidfile[40];  /* hidfile text */
+int fldtyp;  /* field data type */
+int fldcol;  /* field column */
+int fldrow;  /* field row */
+int fldmin;  /* field lower bound */
+int fldmax;  /* field upper bound */
+char townlin[1000];  /* townlin text */
+int *iptr;  /* integer field address */
+char *cptr;  /* character pointer */
+long *lptr;  /* long integer field address */
+char *chrptr;  /* character field address */
+int pthdepth;  /* current route depth */
+int pthterr[25];  /* pthterr table */
+int pthmax;  /* route search limit */
+int pthexit[25];  /* pthexit table */
+int pthlen;  /* route length */
+char *scr2;  /* second screen buffer */
+char *scr1;  /* first screen buffer */
+int boxcol;  /* box column */
+int boxrow;  /* box row */
+FILE *townfp;  /* open town file */
+int townopen;  /* town file open flag */
+int townpfx;  /* town name prefix */
+int nms1=0;  /* line count for dialogue file 1 */
+int nms2=0;  /* line count for dialogue file 2 */
+int nms3=0;  /* line count for dialogue file 3 */
+int nms4=0;  /* line count for dialogue file 4 */
+int nms5=0;  /* line count for dialogue file 5 */
+int notok=0;  /* validation failure */
+struct field confld[13]={  /* confld table */
      {2,60,&config.rotrate,0,0,99},
      {3,60,&config.day,0,0,9999},
      {4,60,&config.refill,0,0,9999},
@@ -65,7 +65,7 @@ struct field confld[13]={
      {13,60,&config.spare[2],5,0,0},
      {1,60,&config.spare[2],99,0,0}
 };
-struct field allyfld[8]={
+struct field allyfld[8]={  /* allyfld table */
      {2,35,edally.name,2,3,30},
      {3,35,edally.passwd,2,3,30},
      {4,60,&edally.exper,1,0,2000000000L},
@@ -75,7 +75,7 @@ struct field allyfld[8]={
      {8,60,&config.spare[2],5,0,0},
      {1,60,&config.spare[2],99,0,0}
 };
-struct field castfld[21]={
+struct field castfld[21]={  /* castfld table */
      {2,50,&edcast.terr,0,0,5000},
      {3,36,edcast.name,2,3,30},
      {4,12,edcast.stores,1,0,9999999L},
@@ -98,7 +98,7 @@ struct field castfld[21]={
      {11,60,&config.spare[2],5,0,0},
      {1,60,edcast.spare2,99,0,0}
 };
-struct field playfld[18]={
+struct field playfld[18]={  /* playfld table */
      {2,36,edplay.userid,2,3,30},
      {3,36,edplay.name,2,3,30},
      {4,20,&edplay.terr,0,1,5000},
@@ -118,7 +118,7 @@ struct field playfld[18]={
      {11,60,&config.spare[2],5,0,0},
      {1,1,&edplay.deaths,99,0,0}
 };
-struct field armyfld[17]={
+struct field armyfld[17]={  /* armyfld table */
      {2,60,&edarmy.terr,0,1,32000},
      {3,36,edarmy.name,2,3,30},
      {4,15,&edarmy.carts,0,0,32000},
@@ -137,7 +137,7 @@ struct field armyfld[17]={
      {8,60,&config.spare[2],5,0,0},
      {1,1,&edarmy.owner,99,0,0}
 };
-struct field villfld[23]={
+struct field villfld[23]={  /* villfld table */
      {2,36,edvill.name,2,3,30},
      {3,17,&edvill.terr,0,1,5000},
      {3,41,&edvill.gold,1,1,99999999L},
@@ -162,7 +162,7 @@ struct field villfld[23]={
      {13,60,&config.spare[2],5,0,0},
      {1,1,&edvill.peasants,99,0,0}
 };
-struct field terrfld[21]={
+struct field terrfld[21]={  /* terrfld table */
      {2,56,&edterr.side,0,0,2},
      {3,36,edterr.name,2,3,30},
      {4,15,edterr.exits,0,0,5000},
@@ -185,7 +185,7 @@ struct field terrfld[21]={
      {11,60,&config.spare[2],5,0,0},
      {1,1,&edterr.lastvis,99,0,0}
 };
-struct field critfld[9]={
+struct field critfld[9]={  /* critfld table */
      {2,31,edcrit.name,2,3,30},
      {3,19,&edcrit.terr,0,1,32000},
      {3,44,&edcrit.dest,0,1,32000},
@@ -196,9 +196,9 @@ struct field critfld[9]={
      {5,60,&config.spare[2],5,0,0},
      {1,1,&edcrit.gold,99,0,0}
 };
-char syllab[50]="algaznofrdigwartomolablerchimxarewpnovola";
-int scrsiz=4000;
-int boxpos[9][2]={
+char syllab[50]="algaznofrdigwartomolablerchimxarewpnovola";  /* syllab text */
+int scrsiz=4000;  /* screen size in bytes */
+int boxpos[9][2]={  /* boxpos table */
      {0,0},
      {0,24},
      {0,50},
@@ -210,6 +210,7 @@ int boxpos[9][2]={
      {14,52}
 };
 
+/* Resolve the upper bound for the editor field. */
 void ckfmax(void)
 {
      if (fldmax=-1) {
@@ -229,6 +230,7 @@ void ckfmax(void)
      }
 }
 
+/* Load the selected configuration record. */
 void getconf(void)
 {
      iptr=confld[vdaptr->sel].ptr;
@@ -242,6 +244,7 @@ void getconf(void)
      fldmax=confld[vdaptr->sel].max;
 }
 
+/* Load the selected alliance record. */
 void getally(void)
 {
      iptr=allyfld[vdaptr->sel].ptr;
@@ -255,6 +258,7 @@ void getally(void)
      fldmax=allyfld[vdaptr->sel].max;
 }
 
+/* Load the selected castle record. */
 void getcast(void)
 {
      iptr=castfld[vdaptr->sel].ptr;
@@ -269,6 +273,7 @@ void getcast(void)
      fldmax=castfld[vdaptr->sel].max;
 }
 
+/* Load the selected player record. */
 void getplay(void)
 {
      iptr=playfld[vdaptr->sel].ptr;
@@ -283,6 +288,7 @@ void getplay(void)
      fldmax=playfld[vdaptr->sel].max;
 }
 
+/* Load the selected army record. */
 void getarmy(void)
 {
      iptr=armyfld[vdaptr->sel].ptr;
@@ -297,14 +303,16 @@ void getarmy(void)
      fldmax=armyfld[vdaptr->sel].max;
 }
 
+/* Format the DMA host confirmation. */
 void dmaok(void)
 {
-     char host[20];
+     char host[20];  /* host text */
 
      strcpy(host,tmp);
      sprintf(tmp,"  %s DMA host OK'd.",host);
 }
 
+/* Load the selected village record. */
 void getvill(void)
 {
      iptr=villfld[vdaptr->sel].ptr;
@@ -319,6 +327,7 @@ void getvill(void)
      fldmax=villfld[vdaptr->sel].max;
 }
 
+/* Load the selected territory record. */
 void getterr(void)
 {
      iptr=terrfld[vdaptr->sel].ptr;
@@ -333,6 +342,7 @@ void getterr(void)
      fldmax=terrfld[vdaptr->sel].max;
 }
 
+/* Load the selected creature record. */
 void getcrit(void)
 {
      iptr=critfld[vdaptr->sel].ptr;
@@ -347,15 +357,17 @@ void getcrit(void)
      fldmax=critfld[vdaptr->sel].max;
 }
 
+/* Open the trading dialogue. */
 void begtrade(void)
 {
      vdaptr->item=0;
      asktrade();
 }
 
+/* Prompt for the next trade selection. */
 void asktrade(void)
 {
-     int num;
+     int num;  /* entry number */
 
      num=0;
      cntempty();
@@ -392,6 +404,7 @@ void asktrade(void)
      }
 }
 
+/* Continue the trade dialogue. */
 void nxtrade(void)
 {
      vdaptr->item++;
@@ -404,21 +417,24 @@ void nxtrade(void)
      }
 }
 
+/* Start a purchase. */
 void begbuy(void)
 {
      setsell();
 }
 
+/* Start a sale. */
 void begsell(void)
 {
      setbuy();
 }
 
+/* Prompt for the goods to sell. */
 void asksell(void)
 {
-     register int done;
-     int total;
-     int num;
+     register int done;  /* completion flag */
+     int total;  /* running total */
+     int num;  /* entry number */
      int k;
 
      done=0;
@@ -455,9 +471,10 @@ void asksell(void)
      }
 }
 
+/* Prompt for the goods to buy. */
 void askbuy(void)
 {
-     int num;
+     int num;  /* entry number */
 
      num=0;
      while (!num) {
@@ -485,6 +502,7 @@ void askbuy(void)
      }
 }
 
+/* Continue the pending sale. */
 void nxtsell(void)
 {
      vdaptr->item++;
@@ -498,10 +516,11 @@ void nxtsell(void)
      }
 }
 
+/* Calculate the price for the selected goods. */
 void calcost(void)
 {
-     int unit;
-     int ratio;
+     int unit;  /* unit quantity */
+     int ratio;  /* relative strength */
 
      ratio=(vdaptr->village->stock[vdaptr->item]/100L)/(vdaptr->village->maxstk[vdaptr->item]/100L);
      unit=vdaptr->village->price[vdaptr->item];
@@ -512,6 +531,7 @@ void calcost(void)
      vdaptr->cost=vdaptr->qty*goodval[vdaptr->item]/unit;
 }
 
+/* Begin choosing a route across territories. */
 void begpath(void)
 {
      for (j=0 ; j < 30 ; j++) {
@@ -533,6 +553,7 @@ void begpath(void)
      btuinj(usrnum,240);
 }
 
+/* Start listing castles. */
 void begcasls(void)
 {
      prfmsg(CASLIST);
@@ -544,6 +565,7 @@ void begcasls(void)
      vdaptr->listing=103;
 }
 
+/* Check ownership against the active player. */
 int isowner(int who)
 {
      if (who > 1000) {
@@ -563,6 +585,7 @@ int isowner(int who)
      return(0);
 }
 
+/* Print one castle listing. */
 void casline(void)
 {
      cast=ptrblok(castblk,ncasts-1);
@@ -583,6 +606,7 @@ void casline(void)
      }
 }
 
+/* Start listing armies. */
 void begarmls(void)
 {
      prfmsg(ARMLIST);
@@ -594,6 +618,7 @@ void begarmls(void)
      vdaptr->listing=102;
 }
 
+/* Print one army listing. */
 void armline(void)
 {
      army=ptrblok(armyblk,narmys);
@@ -615,6 +640,7 @@ void armline(void)
      }
 }
 
+/* Begin the forces report. */
 void begforls(void)
 {
      prfmsg(FORLIST);
@@ -627,6 +653,7 @@ void begforls(void)
      vdaptr->line=0;
 }
 
+/* Print a line of the forces report. */
 void forline(void)
 {
      terr=ptrblok(terrblk,nterrs);
@@ -651,10 +678,11 @@ void forline(void)
      }
 }
 
+/* Pick a random saying from the old man. */
 void oldsay(void)
 {
-     int len;
-     FILE *fp;
+     int len;  /* length in bytes */
+     FILE *fp;  /* open stream */
 
      fp=fopen("NTH\\NTHORDER\\OLD.YAK","rt");
      for (j=random(nms4)+1 ; j > 0 ; j--) {
@@ -668,10 +696,11 @@ void oldsay(void)
      prompt();
 }
 
+/* Choose a random line for the baby. */
 void babysay(void)
 {
-     int len;
-     FILE *fp;
+     int len;  /* length in bytes */
+     FILE *fp;  /* open stream */
 
      fp=fopen("NTH\\NTHORDER\\BABY.YAK","rt");
      for (j=random(nms5)+1 ; j > 0 ; j--) {
@@ -684,10 +713,11 @@ void babysay(void)
      prfmsg(YAKS,tmp);
 }
 
+/* Choose a random chat line. */
 void chatsay(void)
 {
-     int len;
-     FILE *fp;
+     int len;  /* length in bytes */
+     FILE *fp;  /* open stream */
 
      fp=fopen("NTH\\NTHORDER\\CHATTER.YAK","rt");
      for (j=random(nms1)+1 ; j > 0 ; j--) {
@@ -700,10 +730,11 @@ void chatsay(void)
      prfmsg(YAKS,tmp);
 }
 
+/* Choose a random line from BUFFALO.YAK. */
 void buffsay(void)
 {
-     int len;
-     FILE *fp;
+     int len;  /* length in bytes */
+     FILE *fp;  /* open stream */
 
      fp=fopen("NTH\\NTHORDER\\BUFFALO.YAK","rt");
      for (j=random(nms2)+1 ; j > 0 ; j--) {
@@ -716,10 +747,11 @@ void buffsay(void)
      prfmsg(YAKS,tmp);
 }
 
+/* Choose a random line from BIGHAIRY.YAK. */
 void hairsay(void)
 {
-     int len;
-     FILE *fp;
+     int len;  /* length in bytes */
+     FILE *fp;  /* open stream */
 
      fp=fopen("NTH\\NTHORDER\\BIGHAIRY.YAK","rt");
      for (j=random(nms3)+1 ; j > 0 ; j--) {
@@ -732,12 +764,13 @@ void hairsay(void)
      prfmsg(YAKS,tmp);
 }
 
+/* Format the high and low digits into the player number buffer. */
 void bignum(long num)
 {
-     int high;
-     int low;
-     char front[40];
-     char back[40];
+     int high;  /* upper search bound */
+     int low;  /* lower search bound */
+     char front[40];  /* front text */
+     char back[40];  /* back text */
 
      high=(num/10000L);
      low=(num%10000L);
@@ -757,12 +790,14 @@ void bignum(long num)
      sprintf(vdaptr->numtxt,"%s%s",front,back);
 }
 
+/* Show moves remaining and the current territory. */
 void prompt(void)
 {
      prfmsg(PROMPT,vdaptr->player->moves,vdaptr->player->terr,vdaptr->prompt);
      outprf(usrnum);
 }
 
+/* Redisplay the prompt on another channel. */
 void othprompt(int chan)
 {
      othvda=vdaoff(chan);
@@ -770,10 +805,11 @@ void othprompt(int chan)
      outprf(othvda->player->online);
 }
 
+/* Validate numeric input. */
 int cknum(int kind,char *str)
 {
      int k;
-     long num;
+     long num;  /* entry number */
 
      k=0;
      if (str[0] != 0) {
@@ -798,12 +834,13 @@ int cknum(int kind,char *str)
      return(0);
 }
 
+/* Sort the ranking indices for display. */
 void sortall(void)
 {
-     struct alliance *nxtally;
-     struct player *hi;
-     struct player *lo;
-     int done;
+     struct alliance *nxtally;  /* working alliance record */
+     struct player *hi;  /* working player record */
+     struct player *lo;  /* working player record */
+     int done;  /* completion flag */
 
      done=0;
      for (i=0 ; i < nplays-1 ; i++) {
@@ -847,6 +884,7 @@ void sortall(void)
      }
 }
 
+/* Begin the standings report. */
 void begscore(void)
 {
      vdaptr->sel=0;
@@ -855,10 +893,11 @@ void begscore(void)
      btuinj(usrnum,240);
 }
 
+/* Emit one line of the listing. */
 void dumpline(void)
 {
-     struct terr *ter;
-     struct village *vil;
+     struct terr *ter;  /* territory number */
+     struct village *vil;  /* working village record */
 
      vdaptr->newsno=1;
      vdaptr->sel++;
@@ -926,10 +965,11 @@ void dumpline(void)
      vdaptr->newsno=0;
 }
 
+/* Handle entry into a village. */
 void entvill(void)
 {
-     char nowtxt[40];
-     char maxtxt[40];
+     char nowtxt[40];  /* nowtxt text */
+     char maxtxt[40];  /* maxtxt text */
 
      vdaptr->player->moves--;
      if (vdaptr->village->building > 0) {
@@ -968,10 +1008,11 @@ void entvill(void)
      }
 }
 
+/* Set the terms for a sale. */
 void setsell(void)
 {
-     int pct;
-     int ratio;
+     int pct;  /* percentage complete */
+     int ratio;  /* relative strength */
 
      vdaptr->i=0;
      vdaptr->price=goodval[vdaptr->item];
@@ -984,10 +1025,11 @@ void setsell(void)
      upoffer();
 }
 
+/* Set the terms for a purchase. */
 void setbuy(void)
 {
-     int pct;
-     int ratio;
+     int pct;  /* percentage complete */
+     int ratio;  /* relative strength */
 
      vdaptr->i=0;
      vdaptr->price=goodval[vdaptr->item];
@@ -1000,24 +1042,27 @@ void setbuy(void)
      dnoffer();
 }
 
+/* Raise the current offer. */
 void upoffer(void)
 {
-     int step;
+     int step;  /* progress increment */
 
      step=random(vdaptr->config->econ+15)+1;
      vdaptr->i+=step;
      vdaptr->cost=(long)vdaptr->qty*vdaptr->price+vdaptr->i*vdaptr->qty/10;
 }
 
+/* Lower the current offer. */
 void dnoffer(void)
 {
-     int step;
+     int step;  /* progress increment */
 
      step=random(vdaptr->config->econ+15)+1;
      vdaptr->i+=step;
      vdaptr->cost=(long)vdaptr->qty*vdaptr->price-vdaptr->i*vdaptr->qty/10;
 }
 
+/* Build a village in the selected territory. */
 void bldvill(void)
 {
 
@@ -1071,7 +1116,7 @@ void bldvill(void)
                     }
                }
                else {
-                    long price;
+                    long price;  /* unit price */
 
                     price=10L*villcost[vdaptr->sel][4];
                     bignum(price);
@@ -1083,6 +1128,7 @@ void bldvill(void)
      prompt();
 }
 
+/* Dispatch a system operator menu choice. */
 void sysmenu(char opt)
 {
      switch (opt) {
@@ -1142,16 +1188,19 @@ void sysmenu(char opt)
      prompt();
 }
 
+/* Supply a no-op callback for an unused editor slot. */
 void begnone(int num)
 {
 
 }
 
+/* Supply a no-op callback for an unused editor slot. */
 void savnone(int num)
 {
 
 }
 
+/* Open the editor for the selected configuration record. */
 void begconf(void)
 {
      prf("\33[2J");
@@ -1164,6 +1213,7 @@ void begconf(void)
      vdaptr->text[0]=0;
 }
 
+/* Draw the editor fields for the configuration record. */
 void drwconf(void)
 {
      getconf();
@@ -1195,6 +1245,7 @@ void drwconf(void)
      }
 }
 
+/* Apply field input to the configuration record. */
 void inpconf(void)
 {
      fldcol=confld[vdaptr->sel].col;
@@ -1216,6 +1267,7 @@ void inpconf(void)
      drwfld(1,fldcol,fldrow,fldtyp);
 }
 
+/* Open the editor for the selected alliance record. */
 void begally(void)
 {
      ally=ptrblok(allyblk,vdaptr->i);
@@ -1230,6 +1282,7 @@ void begally(void)
      vdaptr->text[0]=0;
 }
 
+/* Draw the editor fields for the alliance record. */
 void drwally(void)
 {
      getally();
@@ -1265,6 +1318,7 @@ void drwally(void)
      }
 }
 
+/* Apply field input to the alliance record. */
 void inpally(void)
 {
      fldcol=allyfld[vdaptr->sel].col;
@@ -1288,6 +1342,7 @@ void inpally(void)
      drwfld(1,fldcol,fldrow,fldtyp);
 }
 
+/* Save the edited alliance record. */
 void savally(void)
 {
      ally=ptrblok(allyblk,vdaptr->i);
@@ -1295,6 +1350,7 @@ void savally(void)
      updally(vdaptr->i);
 }
 
+/* Open the editor for the selected castle record. */
 void begcast(void)
 {
      cast=ptrblok(castblk,vdaptr->i);
@@ -1309,6 +1365,7 @@ void begcast(void)
      vdaptr->text[0]=0;
 }
 
+/* Draw the editor fields for the castle record. */
 void drwcast(void)
 {
      getcast();
@@ -1343,6 +1400,7 @@ void drwcast(void)
      }
 }
 
+/* Apply field input to the castle record. */
 void inpcast(void)
 {
      fldcol=castfld[vdaptr->sel].col;
@@ -1366,6 +1424,7 @@ void inpcast(void)
      drwfld(1,fldcol,fldrow,fldtyp);
 }
 
+/* Save the edited castle record. */
 void savcast(void)
 {
      cast=ptrblok(castblk,vdaptr->i);
@@ -1373,6 +1432,7 @@ void savcast(void)
      updcast(vdaptr->i);
 }
 
+/* Open the editor for the selected player record. */
 void begplay(void)
 {
      play=ptrblok(playblk,vdaptr->i);
@@ -1387,6 +1447,7 @@ void begplay(void)
      vdaptr->text[0]=0;
 }
 
+/* Draw the editor fields for the player record. */
 void drwplay(void)
 {
      getplay();
@@ -1420,6 +1481,7 @@ void drwplay(void)
      }
 }
 
+/* Apply field input to the player record. */
 void inpplay(void)
 {
      prf("\33[23;1H\33[1;37;40m\33[K");
@@ -1438,6 +1500,7 @@ void inpplay(void)
      drwfld(1,fldcol,fldrow,fldtyp);
 }
 
+/* Save the edited player record. */
 void savplay(void)
 {
      play=ptrblok(playblk,vdaptr->i);
@@ -1445,6 +1508,7 @@ void savplay(void)
      updplay(vdaptr->i);
 }
 
+/* Open the editor for the selected army record. */
 void begarmy(void)
 {
      army=ptrblok(armyblk,vdaptr->i);
@@ -1459,6 +1523,7 @@ void begarmy(void)
      vdaptr->text[0]=0;
 }
 
+/* Draw the editor fields for the army record. */
 void drwarmy(void)
 {
      getarmy();
@@ -1492,6 +1557,7 @@ void drwarmy(void)
      }
 }
 
+/* Apply field input to the army record. */
 void inparmy(void)
 {
      prf("\33[23;1H\33[1;37;40m\33[K");
@@ -1510,6 +1576,7 @@ void inparmy(void)
      drwfld(1,fldcol,fldrow,fldtyp);
 }
 
+/* Save the edited army record. */
 void savarmy(void)
 {
      army=ptrblok(armyblk,vdaptr->i);
@@ -1517,6 +1584,7 @@ void savarmy(void)
      updarmy(vdaptr->i);
 }
 
+/* Open the editor for the selected village record. */
 void begvill(void)
 {
      vill=ptrblok(villblk,vdaptr->i);
@@ -1531,6 +1599,7 @@ void begvill(void)
      vdaptr->text[0]=0;
 }
 
+/* Draw the editor fields for the village record. */
 void drwvill(void)
 {
      getvill();
@@ -1564,6 +1633,7 @@ void drwvill(void)
      }
 }
 
+/* Apply field input to the village record. */
 void inpvill(void)
 {
      prf("\33[23;1H\33[1;37;40m\33[K");
@@ -1582,6 +1652,7 @@ void inpvill(void)
      drwfld(1,fldcol,fldrow,fldtyp);
 }
 
+/* Save the edited village record. */
 void savvill(void)
 {
      vill=ptrblok(villblk,vdaptr->i);
@@ -1589,6 +1660,7 @@ void savvill(void)
      updvill(vdaptr->i);
 }
 
+/* Open the editor for the selected territory record. */
 void begterr(void)
 {
      terr=ptrblok(terrblk,vdaptr->i);
@@ -1603,6 +1675,7 @@ void begterr(void)
      vdaptr->text[0]=0;
 }
 
+/* Draw the editor fields for the territory record. */
 void drwterr(void)
 {
      getterr();
@@ -1636,6 +1709,7 @@ void drwterr(void)
      }
 }
 
+/* Apply field input to the territory record. */
 void inpterr(void)
 {
      prf("\33[23;1H\33[1;37;40m\33[K");
@@ -1654,6 +1728,7 @@ void inpterr(void)
      drwfld(1,fldcol,fldrow,fldtyp);
 }
 
+/* Save the edited territory record. */
 void savterr(void)
 {
      terr=ptrblok(terrblk,vdaptr->i);
@@ -1661,6 +1736,7 @@ void savterr(void)
      updterr(vdaptr->i);
 }
 
+/* Open the editor for the selected creature record. */
 void begcrit(void)
 {
      crit=ptrblok(critblk,vdaptr->i);
@@ -1675,6 +1751,7 @@ void begcrit(void)
      vdaptr->text[0]=0;
 }
 
+/* Draw the editor fields for the creature record. */
 void drwcrit(void)
 {
      getcrit();
@@ -1708,6 +1785,7 @@ void drwcrit(void)
      }
 }
 
+/* Apply field input to the creature record. */
 void inpcrit(void)
 {
      prf("\33[23;1H\33[1;37;40m\33[K");
@@ -1726,6 +1804,7 @@ void inpcrit(void)
      drwfld(1,fldcol,fldrow,fldtyp);
 }
 
+/* Save the edited creature record. */
 void savcrit(void)
 {
      crit=ptrblok(critblk,vdaptr->i);
@@ -1733,11 +1812,12 @@ void savcrit(void)
      updterr(vdaptr->i);
 }
 
+/* Check the value against the field limits. */
 int inrange(long lo,long hi)
 {
-     int num;
-     char byt;
-     long big;
+     int num;  /* entry number */
+     char byt;  /* selected byte */
+     long big;  /* larger value */
 
      vdaptr->page=0;
      if (vdaptr->numbuf[0] != 0) {
@@ -1788,9 +1868,10 @@ int inrange(long lo,long hi)
      return(1);
 }
 
+/* Redraw one editor field. */
 void drwfld(int plain,int col,int row,int type)
 {
-     int num;
+     int num;  /* entry number */
 
      strcpy(tmp," ");
      gotorc(row,col);
@@ -1821,16 +1902,18 @@ void drwfld(int plain,int col,int row,int type)
      outprf(usrnum);
 }
 
+/* Position the cursor at a row and column. */
 void gotorc(int row,int col)
 {
      prf("\33[%d;%dH",row,col);
 }
 
+/* Write back the modified territory record. */
 void updterr(int recno)
 {
-     int num;
-     struct terr *tptr;
-     struct terr dbrec;
+     int num;  /* entry number */
+     struct terr *tptr;  /* territory record */
+     struct terr dbrec;  /* database record */
 
      num=recno;
      setbtv(terrbb);
@@ -1842,13 +1925,14 @@ void updterr(int recno)
      rstbtv();
 }
 
+/* Write back the modified player record. */
 void updplay(int recno)
 {
-     int recnum;
-     int wason;
-     int online;
-     struct player *pptr;
-     struct player dbrec;
+     int recnum;  /* record number */
+     int wason;  /* previous connection state */
+     int online;  /* connected flag */
+     struct player *pptr;  /* working player record */
+     struct player dbrec;  /* working player record */
 
      recnum=recno;
      setbtv(playbb);
@@ -1863,12 +1947,13 @@ void updplay(int recno)
      pptr->online=online;
 }
 
+/* Write back the modified village record. */
 void updvill(int recno)
 {
-     struct village *vptr;
-     int day;
-     register int hour;
-     struct village dbrec;
+     struct village *vptr;  /* working village record */
+     int day;  /* game day */
+     register int hour;  /* hour of day */
+     struct village dbrec;  /* working village record */
 
      day=config.day;
      hour=now();
@@ -1883,11 +1968,12 @@ void updvill(int recno)
      rstbtv();
 }
 
+/* Write back the modified alliance record. */
 void updally(int recno)
 {
-     int recnum;
-     struct alliance *aptr;
-     struct alliance dbrec;
+     int recnum;  /* record number */
+     struct alliance *aptr;  /* working alliance record */
+     struct alliance dbrec;  /* working alliance record */
 
      recnum=recno;
      setbtv(allybb);
@@ -1900,12 +1986,13 @@ void updally(int recno)
      rstbtv();
 }
 
+/* Write back the modified castle record. */
 void updcast(int recno)
 {
-     struct castle *cptr;
-     int day;
-     register int hour;
-     struct castle dbrec;
+     struct castle *cptr;  /* working castle record */
+     int day;  /* game day */
+     register int hour;  /* hour of day */
+     struct castle dbrec;  /* working castle record */
 
      day=config.day;
      hour=now();
@@ -1920,11 +2007,12 @@ void updcast(int recno)
      rstbtv();
 }
 
+/* Write back the modified army record. */
 void updarmy(int recno)
 {
-     int recnum;
-     struct army *aptr;
-     struct army dbrec;
+     int recnum;  /* record number */
+     struct army *aptr;  /* working army record */
+     struct army dbrec;  /* working army record */
 
      recnum=recno;
      setbtv(armybb);
@@ -1936,11 +2024,12 @@ void updarmy(int recno)
      rstbtv();
 }
 
+/* Write back the modified creature record. */
 void updcrit(int recno)
 {
-     int recnum;
-     struct critter *cptr;
-     struct critter dbrec;
+     int recnum;  /* record number */
+     struct critter *cptr;  /* character pointer */
+     struct critter dbrec;  /* database record */
 
      recnum=recno;
      setbtv(critbb);
@@ -1952,15 +2041,17 @@ void updcrit(int recno)
      rstbtv();
 }
 
+/* Supply a no-op callback for an unused editor slot. */
 void updnone(int num)
 {
 
 }
 
+/* Send a notice to the owner. */
 void telowner(int who,char *text)
 {
-     int kind;
-     int whom;
+     int kind;  /* entry type */
+     int whom;  /* recipient index */
 
      whom=who;
      outprf(usrnum);
@@ -2007,6 +2098,7 @@ void telowner(int who,char *text)
      }
 }
 
+/* Notify players in the territory. */
 void telterr(int terno,char *text)
 {
      outprf(usrnum);
@@ -2022,6 +2114,7 @@ void telterr(int terno,char *text)
      }
 }
 
+/* Report the allowed range for an entry. */
 int badrange(int num,int lo,int hi)
 {
      if (num < lo || num > hi) {
@@ -2031,12 +2124,13 @@ int badrange(int num,int lo,int hi)
      return(0);
 }
 
+/* Credit experience to the character. */
 void addexper(long amt)
 {
-     int place;
-     int nxt;
-     int held;
-     int moved;
+     int place;  /* position in the list */
+     int nxt;  /* next entry */
+     int held;  /* amount held */
+     int moved;  /* movement flag */
 
      if (amt) {
           vdaptr->player->exper+=amt;
@@ -2088,6 +2182,7 @@ void addexper(long amt)
      }
 }
 
+/* Adjust the character alignment. */
 void addalign(long amt)
 {
      if (amt) {
@@ -2100,6 +2195,7 @@ void addalign(long amt)
      }
 }
 
+/* Process entry into a castle. */
 void entcast(void)
 {
      eatinp();
@@ -2145,6 +2241,7 @@ void entcast(void)
      }
 }
 
+/* Apply changes to the selected castle. */
 void chgcast(void)
 {
      sprintf(tmp,"%s charges castle %s.\n",vdaptr->player->name,vdaptr->castle->name);
@@ -2203,6 +2300,7 @@ void chgcast(void)
      prf("You storm castle %s successfully.\n",vdaptr->castle->name);
 }
 
+/* Gather resources for the player. */
 int gather(void)
 {
      if (isowner(vdaptr->terr->owner) || vdaptr->terr->owner < 1) {
@@ -2217,9 +2315,10 @@ int gather(void)
      }
 }
 
+/* Check for defeat and process the consequences. */
 int ckdead(struct player *loser,struct player *winner)
 {
-     int num;
+     int num;  /* entry number */
 
      num=play->id;
      army=ptrblok(armyblk,loser->army);
@@ -2233,7 +2332,7 @@ int ckdead(struct player *loser,struct player *winner)
      if (army->troops < 1L) {
           loser->deaths++;
           if (winner) {
-               int armyid;
+               int armyid;  /* army identifier */
 
                armyid=army->id;
                winner->kills++;
@@ -2329,13 +2428,14 @@ int ckdead(struct player *loser,struct player *winner)
      }
 }
 
+/* Create the campaign data files. */
 void makdata(void)
 {
-     FILE *datfp;
-     FILE *virfp;
-     FILE *outfp;
-     char *scrsav;
-     char *scrbak;
+     FILE *datfp;  /* open data stream */
+     FILE *virfp;  /* file stream */
+     FILE *outfp;  /* output stream */
+     char *scrsav;  /* saved screen image */
+     char *scrbak;  /* backup screen image */
 
      if (regbad) {
           if (nterrs > 500) {
@@ -2567,14 +2667,16 @@ void makdata(void)
      rstbtv();
 }
 
+/* Discard pending input. */
 void eatinp(void)
 {
      cncall();
 }
 
+/* Update the progress bar. */
 void progbar(int done,int total,int row,char *ch)
 {
-     long bar;
+     long bar;  /* progress indicator */
      int k;
 
      bar=done*3/(total/10);
@@ -2589,7 +2691,7 @@ void progbar(int done,int total,int row,char *ch)
                bar=30L;
           }
           {
-               int last;
+               int last;  /* previous position */
 
                last=bar+29;
                row+=8;
@@ -2603,6 +2705,7 @@ void progbar(int done,int total,int row,char *ch)
      }
 }
 
+/* Determine the player rank. */
 int getrank(long exper)
 {
      i=15;
@@ -2614,6 +2717,7 @@ int getrank(long exper)
      return(i);
 }
 
+/* Resolve the alignment description. */
 int getalin(long align)
 {
      i=29;
@@ -2625,10 +2729,11 @@ int getalin(long align)
      return(i);
 }
 
+/* Store a message for another player. */
 void sendmsg(char *to,char *from,char *text)
 {
-     struct msgrec newmsg;
-     struct msgrec *msgptr;
+     struct msgrec newmsg;  /* incoming message */
+     struct msgrec *msgptr;  /* message pointer */
 
      memset(&newmsg,0,msgsiz);
      setbtv(msgbb);
@@ -2646,6 +2751,7 @@ void sendmsg(char *to,char *from,char *text)
      rstbtv();
 }
 
+/* Retrieve a message for the current player. */
 int readmsg(void)
 {
      setbtv(msgbb);
@@ -2685,6 +2791,7 @@ int readmsg(void)
      return(1);
 }
 
+/* Handle the end of the message list. */
 int lastmsg(void)
 {
      memset(&msgrec,0,msgsiz);
@@ -2702,11 +2809,13 @@ int lastmsg(void)
      return(1);
 }
 
+/* Supply a no-op callback for an unused editor slot. */
 void readnone(void)
 {
 
 }
 
+/* Display a castle in the alliance listing. */
 void alcasln(void)
 {
      bignum(cast->gold);
@@ -2714,6 +2823,7 @@ void alcasln(void)
      outprf(usrnum);
 }
 
+/* Handle travel by griffin. */
 void griffin(void)
 {
      terr=ptrblok(terrblk,vdaptr->i);
@@ -2759,9 +2869,10 @@ void griffin(void)
      }
 }
 
+/* Evaluate an offer to buy goods. */
 void buyoffer(void)
 {
-     int ask;
+     int ask;  /* asking price */
 
      vdaptr->onhand=vdaptr->village->stock[vdaptr->item];
      ask=vdaptr->village->price[vdaptr->item];
@@ -2835,9 +2946,10 @@ void buyoffer(void)
      }
 }
 
+/* Evaluate an offer to sell goods. */
 void seloffer(void)
 {
-     int ask;
+     int ask;  /* asking price */
 
      vdaptr->onhand=vdaptr->village->stock[vdaptr->item];
      ask=vdaptr->village->price[vdaptr->item];
@@ -2907,9 +3019,10 @@ void seloffer(void)
      }
 }
 
+/* Evaluate the proposed castle deal. */
 void casoffer(void)
 {
-     int ask;
+     int ask;  /* asking price */
 
      vdaptr->onhand=vdaptr->village->stock[vdaptr->item];
      ask=vdaptr->village->price[vdaptr->item];
@@ -2969,6 +3082,7 @@ void casoffer(void)
      }
 }
 
+/* Apply the next castle upgrade. */
 void upgcast(void)
 {
 
@@ -3010,12 +3124,13 @@ void upgcast(void)
      prompt();
 }
 
+/* Choose a name for a generated record. */
 void randname(void)
 {
-     int len;
-     int part;
-     int ofs;
-     int start;
+     int len;  /* length in bytes */
+     int part;  /* current portion */
+     int ofs;  /* byte offset */
+     int start;  /* starting position */
 
      len=0;
      tmp[0]=0;
@@ -3030,10 +3145,11 @@ void randname(void)
      tmp[0]=toupper(tmp[0]);
 }
 
+/* Play one creature turn. */
 void crittrn(void)
 {
      int k;
-     long gift;
+     long gift;  /* amount offered */
 
      crit->mode=0;
      if (crit->troops < 1L) {
@@ -3114,9 +3230,10 @@ void crittrn(void)
      }
 }
 
+/* Check whether the creature can act. */
 int critok(void)
 {
-     register int won;
+     register int won;  /* victory flag */
 
      return(0);
      won=0;
@@ -3144,10 +3261,11 @@ int critok(void)
      return(1);
 }
 
+/* Resolve combat with a creature. */
 void atkcrit(void)
 {
-     long sent;
-     long facing;
+     long sent;  /* delivery status */
+     long facing;  /* travel direction */
 
      sent=vdaptr->empties;
      facing=vdaptr->critter->troops;
@@ -3172,15 +3290,17 @@ void atkcrit(void)
      addalign(((vdaptr->critter->id%2) ? (-1L*(deflost/50L)) : (deflost/50L)));
 }
 
+/* Distribute the winnings between village guards and gold. */
 void critwin(long amt)
 {
      vdaptr->village->guards+=((amt/1000L)+1L);
      vdaptr->village->gold+=((amt/200L)+1L);
 }
 
+/* Dispatch a castle menu choice. */
 void casmenu(char opt)
 {
-     int num;
+     int num;  /* entry number */
 
      switch (opt) {
      case '?':
@@ -3353,13 +3473,14 @@ void casmenu(char opt)
      prompt();
 }
 
+/* Process elapsed campaign time. */
 void catchup(void)
 {
-     int hours;
-     int hr;
-     long born;
-     int today;
-     int hour;
+     int hours;  /* elapsed hours */
+     int hr;  /* hour of day */
+     long born;  /* creation time */
+     int today;  /* current day */
+     int hour;  /* hour of day */
 
      today=config.day;
      hour=now();
@@ -3400,10 +3521,11 @@ void catchup(void)
      }
 }
 
+/* Look up the owner of the selected holding. */
 void getowner(int who)
 {
-     int whom;
-     int allyno;
+     int whom;  /* recipient index */
+     int allyno;  /* alliance number */
 
      whom=who;
      ischaos=0;
@@ -3435,10 +3557,11 @@ void getowner(int who)
      }
 }
 
+/* Resolve combat against an army. */
 void atkarmy(void)
 {
-     long sent;
-     long slain;
+     long sent;  /* delivery status */
+     long slain;  /* casualty count */
 
      sent=vdaptr->empties;
      slain=vdaptr->army->troops;
@@ -3483,6 +3606,7 @@ void atkarmy(void)
      }
 }
 
+/* Advance to the next target. */
 void nxtarget(void)
 {
      if (vdaptr->sel < nplays) {
@@ -3532,12 +3656,13 @@ void nxtarget(void)
      }
 }
 
+/* Generate the territories for a new world. */
 void makterrs(void)
 {
-     int terno;
-     int way;
-     int chk;
-     int num;
+     int terno;  /* territory number */
+     int way;  /* direction of travel */
+     int chk;  /* check result */
+     int num;  /* entry number */
 
      for (terno=0 ; (nterrs+1) > terno ; terno++) {
           terr=ptrblok(terrblk,terno);
@@ -3620,17 +3745,18 @@ void makterrs(void)
      }
 }
 
+/* Link territories through their exits. */
 void makexits(void)
 {
-     int num;
-     struct terr *othter;
-     int try;
-     int most;
-     int least;
+     int num;  /* entry number */
+     struct terr *othter;  /* other territory */
+     int try;  /* attempt count */
+     int most;  /* upper bound */
+     int least;  /* lower bound */
      int n;
      int k;
      int l;
-     int ok;
+     int ok;  /* success flag */
 
      for (n=0 ; nterrs+1 > n ; n++) {
           terr=ptrblok(terrblk,n);
@@ -3825,9 +3951,10 @@ void makexits(void)
      }
 }
 
+/* Find a short path between territories. */
 int shortest(int from,int to,int mode)
 {
-     int seen;
+     int seen;  /* bitmap of explored territories */
      int k;
 
      j=0;
@@ -3873,6 +4000,7 @@ int shortest(int from,int to,int mode)
      }
 }
 
+/* Ask for confirmation before resetting the campaign. */
 void askreset(void)
 {
      prfmsg(CERTAIN);
@@ -3880,9 +4008,10 @@ void askreset(void)
      usrptr->substt=4000;
 }
 
+/* Reinitialize the campaign after confirmation. */
 void resetgam(void)
 {
-     FILE *fp;
+     FILE *fp;  /* open stream */
 
      unlink("NTHORTER.DAT");
      unlink("NTHORPLA.DAT");
@@ -3928,6 +4057,7 @@ void resetgam(void)
      fclose(fp);
 }
 
+/* Check the exit list for duplicate destinations. */
 void dupexits(void)
 {
      int n;
@@ -3949,10 +4079,11 @@ void dupexits(void)
      }
 }
 
+/* Scroll the display upward. */
 void scrlup(void)
 {
-     int row;
-     FILE *fp;
+     int row;  /* screen row */
+     FILE *fp;  /* open stream */
 
      scr2=alcmem(4000);
      scrptr=alcmem(4000);
@@ -3987,10 +4118,11 @@ void scrlup(void)
      free(scrptr);
 }
 
+/* Scroll the display downward. */
 void scrldn(void)
 {
-     int row;
-     FILE *fp;
+     int row;  /* screen row */
+     FILE *fp;  /* open stream */
 
      scr2=alcmem(4000);
      scrptr=alcmem(4000);
@@ -4020,6 +4152,7 @@ void scrldn(void)
      free(scrptr);
 }
 
+/* Run the delay loop. */
 void waste(int num)
 {
      int k;
@@ -4034,14 +4167,15 @@ void waste(int num)
      }
 }
 
+/* Draw the border of the display area. */
 void drwbox(int boxno)
 {
-     int row;
+     int row;  /* screen row */
      int r;
      int c;
-     int from;
-     int to;
-     int col;
+     int from;  /* sender account */
+     int to;  /* recipient account */
+     int col;  /* screen column */
 
      to=boxrow;
      row=boxpos[boxno][0];
@@ -4065,6 +4199,7 @@ void drwbox(int boxno)
      waste(3);
 }
 
+/* Close the town file. */
 void clstown(void)
 {
      if (townopen) {
@@ -4072,6 +4207,7 @@ void clstown(void)
      }
 }
 
+/* Open the town file. */
 void opntown(void)
 {
      townfp=fopen("nth\\nthorder\\towns.dat","rt");
@@ -4080,9 +4216,10 @@ void opntown(void)
      }
 }
 
+/* Retrieve a town record. */
 void gettown(void)
 {
-     char town[100];
+     char town[100];  /* town text */
      int k;
 
      if (townopen) {
@@ -4135,20 +4272,23 @@ void gettown(void)
      }
 }
 
+/* Advance through the town records. */
 void nxttown(void)
 {
 
 }
 
+/* Check the account address lines for numeric entries. */
 void chkaddr(void)
 {
      if (numonly(usaptr->usrad1) || numonly(usaptr->usrad2) || numonly(usaptr->usrad3) || numonly(usaptr->usrad4)) {
      }
 }
 
+/* Check that the input consists of digits. */
 int numonly(char *str)
 {
-     int ok;
+     int ok;  /* success flag */
 
      ok=1;
      for (i=0 ; i < 30 ; i++) {
@@ -4167,6 +4307,7 @@ int numonly(char *str)
      return(ok);
 }
 
+/* Show the host information. */
 void shohost(void)
 {
 
@@ -4184,14 +4325,15 @@ void shohost(void)
      }
 }
 
+/* Check the module registration status. */
 void chkreg(void)
 {
-     char code[4];
-     char digit[4];
-     char buf[66];
-     char out[46];
+     char code[4];  /* code text */
+     char digit[4];  /* digit text */
+     char buf[66];  /* working buffer */
+     char out[46];  /* room output service */
      int n;
-     int prev;
+     int prev;  /* preceding entry */
 
      hidfile[6]=WORLDACT1;
      strcpy(buf,regno);
@@ -4251,6 +4393,7 @@ void chkreg(void)
      strcpy(regno,out);
 }
 
+/* Count the lines available in the dialogue files. */
 void cntyaks(void)
 {
      townfp=fopen("NTH\\NTHORDER\\CHATTER.YAK","rt");
@@ -4340,10 +4483,11 @@ void cntyaks(void)
      }
 }
 
+/* Test that none of the eight exits leads to the given territory. */
 int noexit(int terno,struct terr *tptr)
 {
      int k;
-     int ok;
+     int ok;  /* success flag */
 
      k=0;
      ok=1;
@@ -4356,6 +4500,7 @@ int noexit(int terno,struct terr *tptr)
      return(ok);
 }
 
+/* Place castles in the new world. */
 void makcasts(void)
 {
      cast=ptrblok(castblk,1);
@@ -4423,10 +4568,11 @@ void makcasts(void)
      cast->savehour=0;
 }
 
+/* Place villages in the new world. */
 void makvills(void)
 {
-     int num;
-     int cnt;
+     int num;  /* entry number */
+     int cnt;  /* running count */
 
      vill=ptrblok(villblk,1);
      strcpy(vill->name,"\33[0;1;36mOrder");
@@ -4538,6 +4684,7 @@ void makvills(void)
      }
 }
 
+/* Clear boundary connections on the map. */
 void clredges(void)
 {
      shortest(1,nterrs,0);
@@ -4550,6 +4697,7 @@ void clredges(void)
      clrpath();
 }
 
+/* Clear the route search state. */
 void clrpath(void)
 {
      if (pthlen <= 40) {
@@ -4574,10 +4722,11 @@ void clrpath(void)
      }
 }
 
+/* Notify the defeated player. */
 void telloser(int who,char *text)
 {
-     int plyno;
-     int allyno;
+     int plyno;  /* player number */
+     int allyno;  /* alliance number */
 
      if (who >= 1000) {
           allyno=who;
@@ -4597,9 +4746,10 @@ void telloser(int who,char *text)
      }
 }
 
+/* Print a single entry in the standings. */
 void scorelin(void)
 {
-     int place;
+     int place;  /* position in the list */
 
      if (vdaptr->sel < (nplays-1)) {
           if (plysort[vdaptr->sel] >= nplays || plysort[vdaptr->sel] <= 0) {

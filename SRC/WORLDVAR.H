@@ -1,51 +1,51 @@
 /* WORLDVAR.H: variables of OCWORLD.C */
 
-extern char *scrptr;
-extern char *strptr;
-extern struct alliance edally;
-extern struct castle edcast;
-extern struct player edplay;
-extern struct army edarmy;
-extern struct village edvill;
-extern char numtown[50];
-extern struct terr edterr;
-extern struct critter edcrit;
-extern int fldtyp;
-extern int fldcol;
-extern int fldrow;
-extern int fldmin;
-extern int fldmax;
-extern char townlin[1000];
-extern int *iptr;
-extern char *cptr;
-extern long *lptr;
-extern char *chrptr;
-extern int pthdepth;
-extern int pthterr[25];
-extern int pthmax;
-extern int pthexit[25];
-extern int pthlen;
-extern char *scr2;
-extern char *scr1;
-extern int boxcol;
-extern int boxrow;
-extern FILE *townfp;
-extern int townopen;
-extern int townpfx;
-extern int boxpos[9][2];
-extern int scrsiz;
-extern char syllab[50];
-extern struct field critfld[9];
-extern struct field terrfld[21];
-extern struct field villfld[23];
-extern struct field armyfld[17];
-extern struct field playfld[18];
-extern struct field castfld[21];
-extern struct field allyfld[8];
-extern struct field confld[13];
-extern int notok;
-extern int nms5;
-extern int nms4;
-extern int nms3;
-extern int nms2;
-extern int nms1;
+extern char *scrptr;  /* screen buffer cursor */
+extern char *strptr;  /* string field address */
+extern struct alliance edally;  /* working alliance record */
+extern struct castle edcast;  /* working castle record */
+extern struct player edplay;  /* working player record */
+extern struct army edarmy;  /* working army record */
+extern struct village edvill;  /* working village record */
+extern char numtown[50];  /* numtown text */
+extern struct terr edterr;  /* territory under edit */
+extern struct critter edcrit;  /* creature under edit */
+extern int fldtyp;  /* field data type */
+extern int fldcol;  /* field column */
+extern int fldrow;  /* field row */
+extern int fldmin;  /* field lower bound */
+extern int fldmax;  /* field upper bound */
+extern char townlin[1000];  /* townlin text */
+extern int *iptr;  /* integer field address */
+extern char *cptr;  /* character pointer */
+extern long *lptr;  /* long integer field address */
+extern char *chrptr;  /* character field address */
+extern int pthdepth;  /* current route depth */
+extern int pthterr[25];  /* pthterr table */
+extern int pthmax;  /* route search limit */
+extern int pthexit[25];  /* pthexit table */
+extern int pthlen;  /* route length */
+extern char *scr2;  /* second screen buffer */
+extern char *scr1;  /* first screen buffer */
+extern int boxcol;  /* box column */
+extern int boxrow;  /* box row */
+extern FILE *townfp;  /* open town file */
+extern int townopen;  /* town file open flag */
+extern int townpfx;  /* town name prefix */
+extern int boxpos[9][2];  /* boxpos table */
+extern int scrsiz;  /* screen size in bytes */
+extern char syllab[50];  /* syllab text */
+extern struct field critfld[9];  /* critfld table */
+extern struct field terrfld[21];  /* terrfld table */
+extern struct field villfld[23];  /* villfld table */
+extern struct field armyfld[17];  /* armyfld table */
+extern struct field playfld[18];  /* playfld table */
+extern struct field castfld[21];  /* castfld table */
+extern struct field allyfld[8];  /* allyfld table */
+extern struct field confld[13];  /* confld table */
+extern int notok;  /* validation failure */
+extern int nms5;  /* line count for dialogue file 5 */
+extern int nms4;  /* line count for dialogue file 4 */
+extern int nms3;  /* line count for dialogue file 3 */
+extern int nms2;  /* line count for dialogue file 2 */
+extern int nms1;  /* line count for dialogue file 1 */

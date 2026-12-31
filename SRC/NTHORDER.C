@@ -7,57 +7,57 @@
 #include "ocdefs.h"
 #include "worldvar.h"
 
-char *verstr="VERSION";
-char *versnum="1.00.2";
-int terrsiz=sizeof(struct terr);
-int playsiz=sizeof(struct player);
-int villsiz=sizeof(struct village);
-int allysiz=sizeof(struct alliance);
-int castsiz=sizeof(struct castle);
-int armysiz=sizeof(struct army);
-int critsiz=sizeof(struct critter);
-int confsiz=sizeof(struct config);
-int newssz1=sizeof(struct news);
-int newssz2=sizeof(struct news);
-int msgsiz=sizeof(struct msgrec);
+char *verstr="VERSION";  /* printable version */
+char *versnum="1.00.2";  /* numeric game version */
+int terrsiz=sizeof(struct terr);  /* territory record size in bytes */
+int playsiz=sizeof(struct player);  /* player record size in bytes */
+int villsiz=sizeof(struct village);  /* village record size in bytes */
+int allysiz=sizeof(struct alliance);  /* alliance record size in bytes */
+int castsiz=sizeof(struct castle);  /* castle record size in bytes */
+int armysiz=sizeof(struct army);  /* army record size in bytes */
+int critsiz=sizeof(struct critter);  /* creature record size in bytes */
+int confsiz=sizeof(struct config);  /* configuration record size in bytes */
+int newssz1=sizeof(struct news);  /* first bulletin size */
+int newssz2=sizeof(struct news);  /* second bulletin size */
+int msgsiz=sizeof(struct msgrec);  /* message record size in bytes */
 #include "octables.h"
 
-int upstep=0;
-int upplay=0;
-int resetnow=0;
+int upstep=0;  /* update interval */
+int upplay=0;  /* player update flag */
+int resetnow=0;  /* immediate reset flag */
 int resetday=0;                 /* not used */
-int unregd=0;
-int upcrit=1;
-int upvillr=1;
+int unregd=0;  /* unregistered flag */
+int upcrit=1;  /* creature update flag */
+int upvillr=1;  /* village refresh state */
 int villcur=1;                  /* not used */
 int castcur=1;                  /* not used */
 int playcur=1;                  /* not used */
-int villstep=1;
-int caststep=1;
-int playstep=1;
-int badcmd=1;
-int busy=0;
-long atkleft=0;
-long armleft=0;
-int lastbar=999;
+int villstep=1;  /* village update interval */
+int caststep=1;  /* castle update interval */
+int playstep=1;  /* player update interval */
+int badcmd=1;  /* invalid command flag */
+int busy=0;  /* operation in progress */
+long atkleft=0;  /* surviving attackers */
+long armleft=0;  /* army strength remaining */
+int lastbar=999;  /* previous progress bar position */
 int barrow=0;                   /* not used */
 int barcol=0;                   /* not used */
 int lastpct=999;                /* not used */
-int atkgone=0;
-int defgone=0;
-long defleft=0;
-int debugon=0;
-int nterrs=500;
-int nplays=20;
-int nvills=200;
-int nalls=20;
-int ncasts=100;
-int narmys=100;
-int ncrits=60;
-int nospace=0;
-int swrdcost=200;
-int bowcost=200;
-struct module nthmodule={
+int atkgone=0;  /* attackers lost */
+int defgone=0;  /* defenders lost */
+long defleft=0;  /* surviving defenders */
+int debugon=0;  /* diagnostics enabled */
+int nterrs=500;  /* number of territory records */
+int nplays=20;  /* number of player records */
+int nvills=200;  /* number of village records */
+int nalls=20;  /* number of alliances */
+int ncasts=100;  /* number of castle records */
+int narmys=100;  /* number of army records */
+int ncrits=60;  /* number of creature records */
+int nospace=0;  /* insufficient room flag */
+int swrdcost=200;  /* sword price */
+int bowcost=200;  /* price of a bow */
+struct module nthmodule={  /* host callback table */
      "",
      nthlon,
      nthinp,
@@ -70,94 +70,95 @@ struct module nthmodule={
      nthfin
 };
 int newvill=0;                  /* not used */
-int newterr=0;
+int newterr=0;  /* new territory number */
 int newcast=0;                  /* not used */
-int modnum=0;
-struct army *army;
-struct player *play;
-struct terr *terr;
-struct castle *cast;
-struct village *vill;
-struct alliance *ally;
-struct critter *crit;
-struct config config;
-struct news *news1;
-struct news *news2;
-struct msgrec msgrec;
+int modnum=0;  /* module number */
+struct army *army;  /* working army record */
+struct player *play;  /* working player record */
+struct terr *terr;  /* territory number */
+struct castle *cast;  /* working castle record */
+struct village *vill;  /* working village record */
+struct alliance *ally;  /* working alliance record */
+struct critter *crit;  /* creature record */
+struct config config;  /* game configuration */
+struct news *news1;  /* working news record */
+struct news *news2;  /* working news record */
+struct msgrec msgrec;  /* private message record */
 char titlebuf[64];              /* not used */
-int newterrs;
-int newplays;
-int newvills;
-int newbuilt;
-int newalls;
-int newcasts;
-int newarmys;
-int newcrits;
-struct btvblk *confbb;
-struct btvblk *terrbb;
-struct btvblk *playbb;
-struct btvblk *villbb;
-struct btvblk *allybb;
-struct btvblk *castbb;
-struct btvblk *armybb;
-struct btvblk *critbb;
-struct btvblk *newsbb;
-struct btvblk *msgbb;
-int nthstt;
-char *scrbuf;
-int ticks;
-int nconfs;
-char owner[90];
-char keyin;
-long price;
+int newterrs;  /* new territory record count */
+int newplays;  /* new player record count */
+int newvills;  /* new village record count */
+int newbuilt;  /* new construction count */
+int newalls;  /* new alliance count */
+int newcasts;  /* new castle record count */
+int newarmys;  /* new army record count */
+int newcrits;  /* new creature record count */
+struct btvblk *confbb;  /* configuration database handle */
+struct btvblk *terrbb;  /* territory database handle */
+struct btvblk *playbb;  /* player database handle */
+struct btvblk *villbb;  /* village database handle */
+struct btvblk *allybb;  /* alliance database handle */
+struct btvblk *castbb;  /* castle database handle */
+struct btvblk *armybb;  /* army database handle */
+struct btvblk *critbb;  /* creature database handle */
+struct btvblk *newsbb;  /* news database handle */
+struct btvblk *msgbb;  /* message database handle */
+int nthstt;  /* module state number */
+char *scrbuf;  /* screen image buffer */
+int ticks;  /* timer count */
+int nconfs;  /* number of configuration records */
+char owner[90];  /* owner identifier */
+char keyin;  /* last input character */
+long price;  /* unit price */
 char numtmp[6];                 /* not used */
-struct user *othptr;
-char numstr[8];
-char who2[20];
-char who[30];
-char stance[80];
+struct user *othptr;  /* other player session */
+char numstr[8];  /* formatted number */
+char who2[20];  /* second player name */
+char who[30];  /* player identification text */
+char stance[80];  /* stance text */
 char whobuf[29];                /* not used */
-char *line;
+char *line;  /* text buffer */
 char yesno[5];                  /* not used */
-char regkey[60];
+char regkey[60];  /* registration text */
 char datebuf[10];               /* not used */
-char tmp[300];
+char tmp[300];  /* shared work buffer */
 char sysokey[15];               /* not used */
-char regno[12];
-char godkey[15];
-char playkey[15];
-int isorder;
-int ischaos;
+char regno[12];  /* registration number */
+char godkey[15];  /* operator access key */
+char playkey[15];  /* game access key */
+int isorder;  /* Order affiliation flag */
+int ischaos;  /* Chaos affiliation flag */
 int isneutral;                  /* not used */
-long total;
-int i;
-int j;
-int k;
-int m;
-int exitter;
-int r;
+long total;  /* running total */
+int i;  /* shared loop index */
+int j;  /* shared loop index */
+int k;  /* shared loop index */
+int m;  /* shared loop index */
+int exitter;  /* exit territory */
+int r;  /* shared loop index */
 int q;                          /* not used */
-int n;
+int n;  /* shared loop index */
 int regdone;                    /* not used */
-int regbad;
-char *confptr;
-int plysort[200];
-int allsort[200];
-char *msgstr;
-char *terrblk;
-char *villblk;
-char *playblk;
-char *allyblk;
-char *castblk;
-char *armyblk;
-char *critblk;
-FILE *nthmb;
-long atklost;
-long deflost;
-struct usracc *othacc;
+int regbad;  /* registration failure flag */
+char *confptr;  /* configuration buffer */
+int plysort[200];  /* player ranking order */
+int allsort[200];  /* alliance ranking order */
+char *msgstr;  /* message buffer */
+char *terrblk;  /* storage for territory records */
+char *villblk;  /* storage for village records */
+char *playblk;  /* storage for player records */
+char *allyblk;  /* storage for alliance records */
+char *castblk;  /* storage for castle records */
+char *armyblk;  /* storage for army records */
+char *critblk;  /* storage for creature records */
+FILE *nthmb;  /* game message catalog */
+long atklost;  /* attacker losses */
+long deflost;  /* defender losses */
+struct usracc *othacc;  /* other account record */
 char *othname;                  /* not used */
-struct vda *othvda;
+struct vda *othvda;  /* other channel game state */
 
+/* Register the module and open the campaign files. */
 void INIT__NTHORDER(void)
 {
      resetnow=0;
@@ -194,9 +195,10 @@ void INIT__NTHORDER(void)
      rtkick(1200,hrvills);
 }
 
+/* Load the campaign settings and record counts. */
 void initconf(void)
 {
-     FILE *fp;
+     FILE *fp;  /* open stream */
 
      fp=fopen("nthorder.cfg","rb");
      config.rotrate=10;
@@ -238,6 +240,7 @@ void initconf(void)
      fclose(fp);
 }
 
+/* Clean up the session after a lost connection. */
 void nthhup(void)
 {
      if (isuidc(usaptr->userid[0]) && usrptr->state == nthstt) {
@@ -252,6 +255,7 @@ void nthhup(void)
      }
 }
 
+/* Restore the previous menu prompt. */
 void oldprompt(void)
 {
      setmbk(nthmb);
@@ -259,6 +263,7 @@ void oldprompt(void)
      rstmbk();
 }
 
+/* Dispatch input according to the current menu and pending action. */
 int nthinp(void)
 {
 
@@ -282,8 +287,8 @@ int nthinp(void)
           }
           bgncnc();
           switch (usrptr->substt) {
-          long amt;
-          char upname[40];
+          long amt;  /* transaction amount */
+          char upname[40];  /* uppercase name */
 
           case 0:
                eatline();
@@ -1289,7 +1294,7 @@ int nthinp(void)
                     prompt();
                }
                else {
-                    int step;
+                    int step;  /* progress increment */
 
                     for (step=0 ; vdaptr->path2[step] && step < 25 ; step++) {
                          play=ptrblok(playblk,vdaptr->path2[step]);
@@ -3440,11 +3445,12 @@ int nthinp(void)
      return(1);
 }
 
+/* Select the next menu and its input state. */
 void setmenu(char opt)
 {
-     char injtxt[6];
-     char clrtxt[6];
-     int num;
+     char injtxt[6];  /* injected key sequence */
+     char clrtxt[6];  /* clear sequence */
+     int num;  /* entry number */
 
      switch (opt) {
      case 42:
@@ -3584,6 +3590,7 @@ void setmenu(char opt)
      }
 }
 
+/* Handle tavern choices and conversation. */
 void tavern(char opt)
 {
      switch (opt) {
@@ -3676,9 +3683,10 @@ void tavern(char opt)
      }
 }
 
+/* Process a guild selection. */
 void guild(char opt)
 {
-     int num;
+     int num;  /* entry number */
 
      switch (opt) {
      case 88:
@@ -3704,6 +3712,7 @@ void guild(char opt)
      outprf(usrnum);
 }
 
+/* Handle equipment purchases. */
 void equipmen(char opt)
 {
      switch (opt) {
@@ -3753,6 +3762,7 @@ void equipmen(char opt)
      }
 }
 
+/* Process alliance business. */
 void allymenu(char opt)
 {
      switch (opt) {
@@ -3874,6 +3884,7 @@ void allymenu(char opt)
      }
 }
 
+/* Dispatch village actions. */
 void villmenu(char opt)
 {
      switch (opt) {
@@ -3962,9 +3973,10 @@ void villmenu(char opt)
      }
 }
 
+/* Route commands from the main campaign menu. */
 void mainmenu(char opt)
 {
-     long total;
+     long total;  /* running total */
 
      badcmd=11;
      switch (opt) {
@@ -4226,6 +4238,7 @@ void mainmenu(char opt)
      return;
 }
 
+/* Begin scouting the surrounding territory. */
 void begscout(void)
 {
      vdaptr->lstmax=7;
@@ -4243,9 +4256,10 @@ void begscout(void)
      btuinj(usrnum,240);
 }
 
+/* Continue the scouting report. */
 void nxtscout(void)
 {
-     int step;
+     int step;  /* progress increment */
 
      for (step=0 ; step < 9 ; step++) {
           vdaptr->trail[step]=vdaptr->trail[step+1];
@@ -4276,6 +4290,7 @@ void nxtscout(void)
      }
 }
 
+/* Move the party into another territory. */
 void moveto(int terno)
 {
      if (regbad && terno > 500) {
@@ -4369,6 +4384,7 @@ void moveto(int terno)
      }
 }
 
+/* Prompt for griffin travel. */
 void askgrif(void)
 {
      prf("Shall we employ the griffin sire (Y/N)? :");
@@ -4376,6 +4392,7 @@ void askgrif(void)
      usrptr->substt=320;
 }
 
+/* Begin selecting an attack. */
 void begatk(void)
 {
      vdaptr->retst=0;
@@ -4416,10 +4433,11 @@ void begatk(void)
      }
 }
 
+/* Resolve an attack on another player. */
 void atkplay(void)
 {
-     long sent;
-     long facing;
+     long sent;  /* delivery status */
+     long facing;  /* travel direction */
 
      play=ptrblok(playblk,vdaptr->sel);
      sent=vdaptr->empties;
@@ -4477,6 +4495,7 @@ void atkplay(void)
      updplay(vdaptr->player->id);
 }
 
+/* Begin the description display. */
 void begdesc(void)
 {
      vdaptr->lstcnt=0;
@@ -4485,13 +4504,14 @@ void begdesc(void)
      btuinj(usrnum,240);
 }
 
+/* Print the next description line. */
 void descline(void)
 {
-     int way;
-     int color;
-     int found;
-     int whom;
-     char side[16];
+     int way;  /* direction of travel */
+     int color;  /* display attribute */
+     int found;  /* match indicator */
+     int whom;  /* recipient index */
+     char side[16];  /* side text */
 
      color=37;
      way=0;
@@ -4669,6 +4689,7 @@ void descline(void)
      return;
 }
 
+/* Occasionally show the game announcement at logon. */
 int nthlon(void)
 {
      setmbk(nthmb);
@@ -4685,6 +4706,7 @@ int nthlon(void)
      return(0);
 }
 
+/* Close the campaign files at shutdown. */
 void nthfin(void)
 {
      sprintf(tmp,"Order&Chaos v:%s","1.00.2");
@@ -4695,6 +4717,7 @@ void nthfin(void)
      wrrumors();
 }
 
+/* Allocate the in-memory campaign record blocks. */
 void alcrecs(void)
 {
      terrblk=alcblok(nterrs+10,terrsiz);
@@ -4706,6 +4729,7 @@ void alcrecs(void)
      critblk=alcblok(ncrits+10,critsiz);
 }
 
+/* Find the player record for an account. */
 int findplay(void)
 {
      i=1;
@@ -4774,11 +4798,13 @@ int findplay(void)
      }
 }
 
+/* Consume the rest of the command line. */
 void eatline(void)
 {
      cncall();
 }
 
+/* Determine the level earned by experience. */
 void explevel(int num)
 {
      k=0;
@@ -4787,14 +4813,16 @@ void explevel(int num)
      }
 }
 
+/* Print the pause marker. */
 void pause(void)
 {
      prf("\n[PAUSE]");
 }
 
+/* Close the campaign data files. */
 void clsdata(void)
 {
-     FILE *fp;
+     FILE *fp;  /* open stream */
 
      fp=fopen("nthorder.cfg","wb");
      fwrite(&config,confsiz,1,fp);
@@ -4810,6 +4838,7 @@ void clsdata(void)
      rstbtv();
 }
 
+/* Populate the campaign record blocks from disk. */
 void loaddata(void)
 {
      config.chaos=0;
@@ -4939,18 +4968,19 @@ void loaddata(void)
      }
 }
 
+/* Apply the midnight campaign updates. */
 void nthmcu(void)
 {
-     int recno;
-     int changed;
-     FILE *fp;
-     long chagold;
-     long ordgold;
-     int order;
-     int chaos;
-     long troops;
-     char *datstr;
-     char *timstr;
+     int recno;  /* record number */
+     int changed;  /* record modified flag */
+     FILE *fp;  /* open stream */
+     long chagold;  /* Chaos gold reserve */
+     long ordgold;  /* Order gold reserve */
+     int order;  /* Order faction setting */
+     int chaos;  /* Chaos faction setting */
+     long troops;  /* troop strength */
+     char *datstr;  /* formatted date */
+     char *timstr;  /* formatted time */
 
      chagold=0L;
      ordgold=0L;
@@ -5113,6 +5143,7 @@ void nthmcu(void)
      }
 }
 
+/* Send a public message to the game channels. */
 void saypub(void)
 {
      strcpy(tmp,vdaptr->player->name);
@@ -5133,6 +5164,7 @@ void saypub(void)
      usrptr->substt=300;
 }
 
+/* Send text to one channel. */
 void saychan(void)
 {
      strcpy(tmp,vdaptr->player->name);
@@ -5150,11 +5182,12 @@ void saychan(void)
      usrptr->substt=300;
 }
 
+/* Mark a territory in the player exploration bitmap. */
 void markseen(int terno)
 {
-     int word;
-     int mask;
-     int newval;
+     int word;  /* current input word */
+     int mask;  /* selected status bits */
+     int newval;  /* replacement value */
 
      if (terno >= 1 && terno <= nterrs) {
           word=(terno/16);
@@ -5165,6 +5198,7 @@ void markseen(int terno)
      }
 }
 
+/* Finish following the selected route. */
 void endpath(void)
 {
      if (vdaptr->depth < 900) {
@@ -5180,9 +5214,10 @@ void endpath(void)
      }
 }
 
+/* Process the remaining steps along a route. */
 void pathstps(void)
 {
-     int step;
+     int step;  /* progress increment */
 
      step=0;
      j=0;
@@ -5192,9 +5227,10 @@ void pathstps(void)
      }
 }
 
+/* Advance one step along the route. */
 void pathstep(void)
 {
-     int moved;
+     int moved;  /* movement flag */
 
      moved=0;
      j=0;
@@ -5246,10 +5282,11 @@ void pathstep(void)
      vdaptr->path3[vdaptr->j]++;
 }
 
+/* Check for opposing forces at the destination. */
 void meetforc(void)
 {
-     int myally;
-     char whose[30];
+     int myally;  /* current player alliance */
+     char whose[30];  /* owner name */
 
      if (vdaptr->terr->troops > 0L) {
           myally=vdaptr->player->alliance+1000;
@@ -5321,6 +5358,7 @@ void meetforc(void)
      }
 }
 
+/* Resolve an engagement with an army. */
 void fightarm(long attack,long defend,long armor)
 {
      fight(attack,armor);
@@ -5330,10 +5368,11 @@ void fightarm(long attack,long defend,long armor)
      }
 }
 
+/* Calculate losses for the opposing forces. */
 void fight(long attack,long defend)
 {
-     long attbeg;
-     long defbeg;
+     long attbeg;  /* initial attacking strength */
+     long defbeg;  /* initial defending strength */
 
      attbeg=attack;
      defbeg=defend;
@@ -5366,6 +5405,7 @@ void fight(long attack,long defend)
      deflost=(defbeg-defend);
 }
 
+/* Display the castle level and defenses. */
 void shocast(void)
 {
      prf("Level %d Castle %s.",vdaptr->castle->level,vdaptr->castle->name);
@@ -5377,6 +5417,7 @@ void shocast(void)
      prompt();
 }
 
+/* Begin the nearby territory report. */
 void begnear(void)
 {
      vdaptr->i=0;
@@ -5393,10 +5434,11 @@ void begnear(void)
      outprf(usrnum);
 }
 
+/* Resume pending work on a host status event. */
 void nthsts(void)
 {
-     int way;
-     int pos;
+     int way;  /* direction of travel */
+     int pos;  /* position in the file */
 
      if (status == 5) {
           btuoes(usrnum,0);
@@ -5404,8 +5446,8 @@ void nthsts(void)
      }
      else {
           if (status == 240) {
-               int idle;
-               int outleft;
+               int idle;  /* inactivity counter */
+               int outleft;  /* remaining output */
 
                idle=1;
                outleft=btuoba(usrnum);
@@ -5708,6 +5750,7 @@ void nthsts(void)
      }
 }
 
+/* Draw a numeric progress indication. */
 void barnum(int num)
 {
      int c;
@@ -5730,13 +5773,14 @@ void barnum(int num)
      }
 }
 
+/* Advance the creatures on the world timer. */
 void crittick(void)
 {
-     int way;
-     int plyno;
-     int wasbusy;
-     int oldloc;
-     int newloc;
+     int way;  /* direction of travel */
+     int plyno;  /* player number */
+     int wasbusy;  /* previous busy state */
+     int oldloc;  /* previous territory */
+     int newloc;  /* destination territory */
 
      wasbusy=busy;
      busy=0;
@@ -5825,9 +5869,10 @@ void crittick(void)
      }
 }
 
+/* Open the campaign record files. */
 void opndata(void)
 {
-     FILE *fp;
+     FILE *fp;  /* open stream */
 
      fp=fopen("NUM.TXT","wt");
      fprintf(fp,"terr:%d\n",terrsiz);
@@ -5864,9 +5909,10 @@ void opndata(void)
      msgbb=opnbtv("NTHORMSG.DAT",msgsiz);
 }
 
+/* Write a diagnostic when tracing is enabled. */
 void debug(char *text,int num)
 {
-     char line[80];
+     char line[80];  /* text buffer */
 
      if (vdaptr->more && busy) {
           othptr=&user[usrnum];
@@ -5878,23 +5924,26 @@ void debug(char *text,int num)
      }
 }
 
+/* Select the DOS text display mode. */
 void textmode(void)
 {
-     union REGS regs;
+     union REGS regs;  /* DOS interrupt registers */
 
      regs.h.ah=0;
      regs.h.al=3;
 }
 
+/* Retain the picture filename with the display code disabled. */
 void shopic(void)
 {
      if (0) prf("NTHOREO.PIC");         /* compiled out; the name stays in the data */
 }
 
+/* Display the current character statistics. */
 void shostats(void)
 {
-     char ordtxt[20];
-     char chatxt[20];
+     char ordtxt[20];  /* Order label */
+     char chatxt[20];  /* Chaos label */
 
      prfmsg(STATS1,"1.00.2",nterrs,config.chaos,config.order);
      bignum(config.ordtroops);
@@ -5909,17 +5958,20 @@ void shostats(void)
      prompt();
 }
 
+/* Notify other captains of a game event. */
 void announce(char *text)
 {
      addnews("\33[1;36m%s Pronounces:\33[1;37m");
      addnews(text);
 }
 
+/* Toggle the selected status bit. */
 void tglflag(int flag)
 {
      vdaptr->player->flags^=flag;
 }
 
+/* Finish the statistics display. */
 void endstats(void)
 {
 
